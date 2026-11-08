@@ -579,9 +579,9 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
           <li><span>原神</span><i>半退坑</i></li>
           <li><span>Minecraft</span></li>
           <li><span>VRChat</span></li>
-          <li><span>Alice in Cradle</span></li>
+          <li><span>Alice in Cradle</span><i>R18</i></li>
           <li><span>饿殍：明末千里行</span><i>已完结</i></li>
-          <li><span>魔女的夜宴</span><i>已完结</i></li>
+          <li><span>魔女的夜宴</span><i>R18 · 已完结</i></li>
         </ul>
         <p class="games-also">ALSO / MMD · Fish! · Ecliptica · etc.</p>
       </div>
@@ -631,19 +631,26 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
           </span>
         </button>
 
-        <button class="state-card reveal" type="button" data-state="ryumii" aria-pressed="false"
-          style="--tint:#e7b3c4;--d:140ms">
-          <span class="state-media">
-            <img src="avatars/ryumii.png" alt="" width="760" height="760" loading="lazy">
-            <span class="state-now" aria-hidden="true">现在</span>
-          </span>
-          <span class="state-body">
-            <span class="state-idx">State 03</span>
-            <span class="state-name" lang="ja">リュミィ</span>
-            <span class="state-en">Ryumii</span>
-            <span class="state-value"><i aria-hidden="true"></i>Random</span>
-          </span>
-        </button>
+        <div class="state-card-wrap reveal" style="--tint:#e7b3c4;--d:140ms">
+          <button class="state-card" type="button" data-state="ryumii" aria-pressed="false">
+            <span class="state-media">
+              <img src="avatars/ryumii.png" alt="" width="760" height="760" loading="lazy">
+              <span class="state-now" aria-hidden="true">现在</span>
+            </span>
+            <span class="state-body">
+              <span class="state-idx">State 03</span>
+              <span class="state-name" lang="ja">リュミィ / アキラ</span>
+              <span class="state-en">Ryumii / Akira</span>
+              <span class="state-value"><i aria-hidden="true"></i>Random</span>
+            </span>
+          </button>
+          <button class="state-swap" type="button" aria-label="切换 リュミィ / アキラ 的图片，第 1 / 2 张">
+            <img src="avatars/akira.jpg" alt="" width="512" height="512" loading="lazy">
+            <span>切换图片 / Switch</span>
+            <span class="swap-count" aria-hidden="true">1 / 2</span>
+            <i aria-hidden="true">⇄</i>
+          </button>
+        </div>
 
         <button class="state-card reveal" type="button" data-state="melvii" aria-pressed="false"
           style="--tint:#e6c79a;--d:210ms">
@@ -667,15 +674,15 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
             </span>
             <span class="state-body">
               <span class="state-idx">State 05</span>
-              <span class="state-name" lang="ja">輝夜 / ピンク輝夜 / アキラ</span>
-              <span class="state-en">Kaguya / Pink Kaguya / Akira</span>
+              <span class="state-name" lang="ja">輝夜 / ピンク輝夜</span>
+              <span class="state-en">Kaguya / Pink Kaguya</span>
               <span class="state-value"><i aria-hidden="true"></i>MMD</span>
             </span>
           </button>
-          <button class="state-swap" type="button" aria-label="切换 輝夜 / ピンク輝夜 / アキラ 的图片，第 1 / 3 张">
+          <button class="state-swap" type="button" aria-label="切换 輝夜 / ピンク輝夜 的图片，第 1 / 2 张">
             <img src="avatars/pink_kaguya.jpg" alt="" width="512" height="512" loading="lazy">
             <span>切换图片 / Switch</span>
-            <span class="swap-count" aria-hidden="true">1 / 3</span>
+            <span class="swap-count" aria-hidden="true">1 / 2</span>
             <i aria-hidden="true">⇄</i>
           </button>
         </div>
@@ -1091,16 +1098,17 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
   const STATES = {
     nemesis: { name: '青いネメシス', en: 'Blue Nemesis', state: 'Normal', img: 'avatars/nemesis.jpg', color: '#a9c7e8' },
     elusion: { name: 'エルシオン', en: 'Elusion', state: 'Nihilistic or Lonely', img: 'avatars/elusion.jpg', color: '#c3b2ee' },
-    ryumii: { name: 'リュミィ', en: 'Ryumii', state: 'Random', img: 'avatars/ryumii.png', color: '#e7b3c4' },
+    ryumii: { name: 'リュミィ / アキラ', en: 'Ryumii / Akira', state: 'Random', img: 'avatars/ryumii.png', color: '#e7b3c4' },
     melvii: { name: 'メルヴィ', en: 'Melvii', state: 'Game', img: 'avatars/melvii.jpg', color: '#e6c79a' },
-    kaguya: { name: '輝夜 / ピンク輝夜 / アキラ', en: 'Kaguya / Pink Kaguya / Akira', state: 'MMD', img: 'avatars/kaguya.jpg', color: '#e7b3c4' },
+    kaguya: { name: '輝夜 / ピンク輝夜', en: 'Kaguya / Pink Kaguya', state: 'MMD', img: 'avatars/kaguya.jpg', color: '#e7b3c4' },
     hikarun: { name: 'ひかるん / キプフェル / 黒いキプフェル', en: 'Hikarun / Kipfel / Black Kipfel', state: "You may not lucky enough to find I'm using these avatar.", shortState: 'Rare', img: 'avatars/hikarun.jpg', color: '#b7cfe6' }
   };
   const SWAP_IMAGES = {
-    kaguya: ['avatars/kaguya.jpg', 'avatars/pink_kaguya.jpg', 'avatars/akira.jpg'],
+    ryumii: ['avatars/ryumii.png', 'avatars/akira.jpg'],
+    kaguya: ['avatars/kaguya.jpg', 'avatars/pink_kaguya.jpg'],
     hikarun: ['avatars/hikarun.jpg', 'avatars/kipfel.jpg', 'avatars/kipfel-black.jpg']
   };
-  const swapIndex = { kaguya: 0, hikarun: 0 };
+  const swapIndex = { ryumii: 0, kaguya: 0, hikarun: 0 };
   const stateButtons = Array.from(document.querySelectorAll('.state-card'));
   const portraitImg = document.getElementById('portraitImg');
   const portraitName = document.getElementById('portraitName');
