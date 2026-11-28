@@ -3,9 +3,9 @@
   真白 冬雪 / Mashiro Fuyuyuki · 雪落空山
   ------------------------------------------------------------
   · 单文件个人主页：HTML + 内联 CSS + 页尾原生 JS。
-  · 主题：雪落空山、VRChat 世界、BOOTH 小店、健康记录与安静的夜间段落。
+  · 主题：雪落空山、VRChat 世界、BOOTH 小店、引用来源与安静的夜间段落。
   · 结构：首屏 → 01 档案 → 02 状态 → 03 夜谈 → 04 房间 → 05 团体 → 06 链接 → 07 更多 → 页脚。
-  · 内容来源：player.txt、Avatar&Status.txt、games.txt、medical.txt。
+  · 内容来源：player.txt、Avatar&Status.txt、games.txt、Extra information.md。
 -->
 <html lang="zh-CN">
 <head>
@@ -15,9 +15,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06080d">
 <title>真白 冬雪 · 雪落空山</title>
-<meta name="description" content="真白 冬雪 / Mashiro Fuyuyuki。ISFP &amp; INFP。「众生熙攘，独我伶俜」。VRChat worlds, BOOTH shop, works, and late-night notes.">
+<meta name="description" content="真白 冬雪 / Mashiro Fuyuyuki。ISFP &amp; INFP。「众生熙攘，独我伶俜」。VRChat worlds, BOOTH shop, song references, and late-night notes.">
 <meta property="og:title" content="真白 冬雪 · 雪落空山">
-<meta property="og:description" content="“你好啊你好啊，在我身边有让你感到开心吗？”">
+<meta property="og:description" content="「可是 现实 一直 生活不给我想要的答案」">
 <meta property="og:type" content="profile">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306080d'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23e6c79a' stroke-width='1.4'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23e6c79a'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');</script>
@@ -195,7 +195,6 @@ main{position:relative;z-index:2}
 .about-copy{margin:26px 0 0;max-width:50ch;font-family:var(--serif);font-size:clamp(1rem,1.5vw,1.2rem);line-height:2.15;letter-spacing:.08em;color:var(--ink-soft)}
 .about-copy em{font-style:normal;color:var(--amber-bright)}
 .about-copy .quiet{color:var(--ink-mute)}
-.about-ask{display:block;margin-top:8px;color:var(--ink)}
 .about-line{margin:28px 0 0;padding:6px 0 6px 18px;border-left:1px solid var(--amber);font-family:var(--serif);font-weight:300;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.7;letter-spacing:.12em;color:var(--amber-bright)}
 .about-copy--small{margin-top:22px;font-size:clamp(.9rem,1.25vw,1rem);line-height:2;color:var(--ink-mute)}
 .about-translations{display:grid;gap:9px;margin:24px 0 0;padding-top:18px;border-top:1px solid var(--line);max-width:56ch}
@@ -311,7 +310,7 @@ main{position:relative;z-index:2}
 .social-links a:hover{color:var(--amber-bright);border-color:var(--amber)}
 
 /* ============================================================
-   4.7 更多：健康记录（默认折叠）
+   4.7 更多：引用来源（默认折叠）
    ============================================================ */
 .more-panel{border:1px solid var(--line-strong);background:linear-gradient(155deg,rgba(18,25,35,.70),rgba(8,12,19,.44));box-shadow:0 40px 90px -60px rgba(0,0,0,.95)}
 .more-panel > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(22px,3.4vw,32px)}
@@ -328,17 +327,23 @@ main{position:relative;z-index:2}
 details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
 .more-body{padding:0 clamp(22px,3.4vw,32px) clamp(24px,3vw,30px);border-top:1px solid var(--line)}
 .more-content{padding:0 0 26px}
-.more-warning{margin:0 0 16px;padding:10px 12px;border-left:1px solid var(--rose);background:rgba(216,167,177,.05);font-family:var(--mono);font-size:8px;line-height:1.9;letter-spacing:.04em;color:var(--ink-mute)}
-.med-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.med-card{border:1px solid var(--line);background:rgba(8,12,19,.35);padding:16px 16px 15px}
-.med-card h3{margin:0;font-family:var(--serif);font-weight:400;font-size:1rem;letter-spacing:.12em;color:var(--ink)}
-.med-card h3 span{margin-left:8px;font-family:var(--mono);font-size:7px;letter-spacing:.12em;color:var(--ink-mute)}
-.med-rows{display:grid;gap:0;margin:10px 0 0}
-.med-row{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:5px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.03em;color:var(--ink-mute)}
-.med-row b{font-family:var(--mono);font-weight:400;color:var(--ink-soft)}
-.med-row.total{border-bottom:0;padding-top:8px;color:var(--ink-soft)}
-.med-result{margin:10px 0 0;font-family:var(--serif);font-size:.92rem;line-height:1.8;color:var(--amber-bright)}
-.med-note{margin:16px 0 0;font-family:var(--mono);font-size:8px;letter-spacing:.03em;line-height:1.9;color:var(--ink-mute)}
+.source-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.source-item{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:16px 16px 15px;border:1px solid var(--line);background:rgba(8,12,19,.35)}
+.source-idx{font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--amber);padding-top:4px}
+.source-quote{margin:0;font-family:var(--serif);font-size:clamp(.95rem,1.35vw,1.1rem);line-height:1.9;letter-spacing:.03em;color:var(--amber-bright)}
+.source-title{margin:8px 0 0;font-family:var(--serif);font-weight:400;font-size:1rem;letter-spacing:.06em;line-height:1.7;color:var(--ink)}
+.source-lyrics{margin:12px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.source-lyrics > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;font-family:var(--mono);font-size:7px;letter-spacing:.12em;color:var(--amber);text-transform:uppercase}
+.source-lyrics > summary::-webkit-details-marker{display:none}
+.source-lyrics > summary:focus-visible{outline:1px solid var(--amber);outline-offset:2px}
+.lyrics-body{padding:1px 0 14px}
+.lyrics-body p{margin:0;font-family:var(--serif);font-size:clamp(.8rem,1.1vw,.9rem);line-height:2;letter-spacing:.02em;color:var(--ink-mute)}
+.source-meta{display:grid;gap:4px;margin:10px 0 0}
+.source-meta div{display:grid;grid-template-columns:96px 1fr;gap:10px;font-family:var(--mono);font-size:7px;line-height:1.8;color:var(--ink-mute)}
+.source-meta dt{color:var(--ink-mute)}
+.source-meta dd{margin:0;color:var(--ink-soft)}
+.source-note{margin:14px 0 0;font-family:var(--mono);font-size:8px;line-height:1.9;letter-spacing:.02em;color:var(--ink-mute)}
+.source-note:first-child{margin-top:18px}
 
 
 /* ============================================================
@@ -397,7 +402,8 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
   .hero-sub{font-size:8px}
   .mountain{height:150px;opacity:.6}
   .games-list{grid-template-columns:1fr}
-  .med-grid{grid-template-columns:1fr}
+  .source-item{grid-template-columns:30px 1fr;padding:14px}
+  .source-meta div{grid-template-columns:82px 1fr}
   .more-panel > summary{padding:20px}
   .more-meta{font-size:7px;gap:8px}
   .more-body{padding:0 20px 20px}
@@ -492,7 +498,7 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
         </p>
         <p class="pronoun">称呼 <span>Yuki / 小雪</span></p>
 
-        <blockquote class="hero-quote">“你好啊你好啊，<br>在我身边有让你感到开心吗？”</blockquote>
+        <blockquote class="hero-quote">「可是 现实 一直<br>生活不给我想要的答案」</blockquote>
         <p class="hero-sub">我想做回刚玩 VRC 的自己。</p>
 
         <div class="hero-actions">
@@ -540,16 +546,16 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
           <p class="about-name">真白 冬雪<small>Mashiro Fuyuyuki · ましろ ふゆゆき</small></p>
           <p class="about-copy">
             ISFP &amp; INFP。<br>
-            我想做回刚玩 VRC 的自己。<br>
-            <span class="about-ask">“你好啊你好啊，在我身边有让你感到开心吗？”</span>
+            我想做回刚玩 VRC 的自己。
           </p>
-          <blockquote class="about-line">「众生熙攘，独我伶俜」</blockquote>
+          <blockquote class="about-line">众生熙攘，独我伶俜。</blockquote>
           <p class="about-copy about-copy--small">
-            空山听雨，亦或是雪落空山？
+            空山听雨，亦或是雪落空山？<br>
+            <em>「可是 现实 一直 生活不给我想要的答案」</em>
           </p>
           <div class="about-translations">
-            <p lang="en"><span class="lang">EN</span>I wanna be myself who was just starting to play VRChat.<br>"Yahoo, do you feel happy when you're with me?"<br>"In a world full of people yet I feel lonely."<br>Do not stand at my grave and weep.</p>
-            <p lang="ja"><span class="lang">JP</span>ヴィチャを始めた頃の自分に戻りたい<br>「こんにちは、私のそばで楽しい気持ちになってる？」<br>「人々が賑わう中、ただひとり孤独な私」<br>ねぇ、行かないで。私と遊びましょう。お願い。</p>
+            <p lang="en"><span class="lang">EN</span>I wanna be myself who was just starting to play VRChat.<br>In a world full of people yet I feel lonely.<br>Do not stand at my grave and weep.<br>"Why, even the greatest love will die.<br>How could one never say goodbye?"</p>
+            <p lang="ja"><span class="lang">JP</span>ヴィチャを始めた頃の自分に戻りたい<br>人々が賑わう中、ただひとり孤独な私<br>ねぇ、行かないで。私と遊びましょう。お願い。<br>「釣り合わないアンタと私でシュミレーション<br>そんな趣味とかマジで一切お断りです！」</p>
           </div>
           <a class="about-shop" href="https://wntsnwf.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH 小店 ↗</a>
         </div>
@@ -873,71 +879,77 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
       <header class="sec-head reveal">
         <span class="sec-idx">07</span>
         <h2 id="moreTitle">更多</h2>
-        <span class="sec-sub">More / Personal</span>
+        <span class="sec-sub">More / Sources</span>
       </header>
 
       <details class="more-panel reveal">
         <summary>
           <span class="more-hit">
-            <span class="more-kicker">Personal / 私人</span>
-            <span class="more-title">健康记录</span>
+            <span class="more-kicker">References / 引用</span>
+            <span class="more-title">引用来源</span>
           </span>
-          <span class="more-meta">Medical / 默认关闭 <span class="plus" aria-hidden="true"></span></span>
+          <span class="more-meta">3 Songs / 默认关闭 <span class="plus" aria-hidden="true"></span></span>
         </summary>
         <div class="more-body">
           <div class="more-content">
-              <p class="more-warning">以下为个人医疗记录，默认折叠。内容涉及焦虑、抑郁与躁狂相关量表，可能引起不适。</p>
-              <div class="med-grid">
-                <article class="med-card">
-                  <h3>HAMA <span>焦虑</span></h3>
-                  <div class="med-rows">
-                    <div class="med-row"><span>躯体性焦虑</span><b>11</b></div>
-                    <div class="med-row"><span>精神性焦虑</span><b>21</b></div>
-                    <div class="med-row total"><span>总分</span><b>32</b></div>
+              <p class="source-note">以下为简介中三句引用的出处、歌词全文与制作信息，默认折叠。</p>
+              <ol class="source-list">
+                <li class="source-item">
+                  <span class="source-idx">S·01</span>
+                  <div class="source-body">
+                    <p class="source-quote" lang="zh-CN">「可是 现实 一直 生活不给我想要的答案」</p>
+                    <h3 class="source-title">《反：反乌托邦》</h3>
+                    <details class="source-lyrics">
+                      <summary><span>歌词全文 / Full Lyrics</span><span class="plus" aria-hidden="true"></span></summary>
+                      <div class="lyrics-body">
+                        <p lang="zh-CN">穿过乌托邦的回廊<br>踏上旅途告别故乡<br>童年幻想 美好愿望<br>附否定的章<br>翻越沾满泥的灰墙<br>露出最光鲜的模样<br>我也说过谎 对ta说了谎 别声张！<br><br>独自寻觅的苦旅 还有太多的顾虑<br>明月照耀着沟渠 大声唱着“活下去”<br><br>而那年 我们轻易得出的答案<br>如今需要被反复推算<br>仿佛听见乌托邦在召唤<br>“迷茫的孩子啊 回头是岸”<br><br>一路向北将秦岭都望穿<br>妈妈可否听清我的呼喊<br>望向天空夜色正是深蓝<br>渴望长出翅膀翻岭越山<br>可是 现实 一直。<br>生活不给我想要的答案。<br><br>窥探狭窄时光的回廊<br>数学老师不停的讲<br>粉笔灰 纷纷洒在地上<br>求得法向量<br>是无法喘息的期望？<br>是无虑无忧的时光？<br>灵魂的重量 何者是真相？不思量！<br><br>绿茵场上的喘息 拿起笔时的无力<br>中的奖品过了期 开不出再来一瓶<br><br>可是啊 我会珍藏所有的回忆<br>层层打包安放进心底<br>挺身而立与世界为敌<br>这便是乌托邦的意义<br><br>即使我将一切都忘记<br>也要循着北极星的指引<br>再起身穿过所有荆棘<br>只为把过往全部拾起<br>别忘记 别忘记 这静谧 那问题<br>“在这反乌托邦里。”</p>
+                      </div>
+                    </details>
+                    <dl class="source-meta">
+                      <div><dt>本家</dt><dd>《反乌托邦》@Utopia_乌托邦P</dd></div>
+                      <div><dt>填词 / 调教</dt><dd>鲨潜</dd></div>
+                      <div><dt>混音</dt><dd>奇响乐班</dd></div>
+                      <div><dt>Ust</dt><dd>济沅湘南征</dd></div>
+                    </dl>
                   </div>
-                  <p class="med-result">可能为严重焦虑</p>
-                </article>
-
-                <article class="med-card">
-                  <h3>YMRS <span>躁狂</span></h3>
-                  <div class="med-rows">
-                    <div class="med-row total"><span>总分</span><b>19</b></div>
+                </li>
+                <li class="source-item">
+                  <span class="source-idx">S·02</span>
+                  <div class="source-body">
+                    <p class="source-quote" lang="en">"Why, even the greatest love will die. How could one never say goodbye?"</p>
+                    <h3 class="source-title">La vaguelette (English ver.) ft. YoyoAidoru</h3>
+                    <details class="source-lyrics">
+                      <summary><span>歌词全文 / Full Lyrics</span><span class="plus" aria-hidden="true"></span></summary>
+                      <div class="lyrics-body">
+                        <p lang="en">Ah, if I shall merge with the springs<br>Retrieve the wonders we've seen<br>O Mother, will I then be forgiven?<br>Twirling down the stream<br>Where all is redeemed<br>Through every life deep within<br>My love is what it's always been<br><br>Why, even the greatest love will die<br>How could one never say goodbye?<br>End of this fairytale<br>One last scene, yet<br>I remain in place, I'll stay behind<br>Savouring each and every sight<br>That never changed in time, in time</p>
+                      </div>
+                    </details>
+                    <dl class="source-meta">
+                      <div><dt>曲目</dt><dd>《轻涟 La vaguelette》</dd></div>
+                      <div><dt>音乐出品</dt><dd>HOYO-MiX</dd></div>
+                      <div><dt>作曲</dt><dd>苑迪萌@HOYO-MiX</dd></div>
+                      <div><dt>原唱</dt><dd>Cécilia Cara</dd></div>
+                      <div><dt>英文填词 / 演唱</dt><dd>YoyoAidoru</dd></div>
+                    </dl>
                   </div>
-                  <p class="med-result">可能存在中度躁狂症状</p>
-                </article>
-
-                <article class="med-card">
-                  <h3>HAMD <span>抑郁</span></h3>
-                  <div class="med-rows">
-                    <div class="med-row"><span>焦虑 / 躯体化</span><b>8</b></div>
-                    <div class="med-row"><span>体重减轻</span><b>1</b></div>
-                    <div class="med-row"><span>认知障碍</span><b>11</b></div>
-                    <div class="med-row"><span>日夜变化</span><b>1</b></div>
-                    <div class="med-row"><span>阻滞</span><b>6</b></div>
-                    <div class="med-row"><span>睡眠障碍</span><b>5</b></div>
-                    <div class="med-row"><span>绝望感</span><b>6</b></div>
-                    <div class="med-row total"><span>总分</span><b>59</b></div>
+                </li>
+                <li class="source-item">
+                  <span class="source-idx">S·03</span>
+                  <div class="source-body">
+                    <p class="source-quote" lang="ja">「釣り合わないアンタと私でシュミレーション そんな趣味とかマジで一切お断りです！」</p>
+                    <h3 class="source-title">《アンタに言ってんの！！！》</h3>
+                    <details class="source-lyrics">
+                      <summary><span>歌词全文 / Full Lyrics</span><span class="plus" aria-hidden="true"></span></summary>
+                      <div class="lyrics-body">
+                        <p lang="ja">狂ってしまったんだ<br>脳ミソ切り離して考えて？<br>痛いのが冗談て？<br>どんな顔してるか見てみたいね？<br>少しセンチ キャバもゼロ<br>かき混ぜていっぱい！<br>凡ミスなんて平常運転です<br>アンタにアンタにアンタに<br>アンタにアンタにアンタに 言ってんの！<br>気になっちゃうくらいに恋愛シミュレーション<br>そんな趣味とか無いけどね？<br><br>前みたってその感じ（笑）<br>わかるって共感して欲しいんでしょ？<br>つまらない同じ感じ<br>かけて欲しい言葉用意して？<br>ハイハイ それも私のせいですか？<br>期待してない呆れちゃってみる<br>なんで毎回毎回同じ失敗を<br>繰り返して学ばない凡人さん<br>アンタにアンタにアンタに<br>アンタにアンタにアンタに 言ってんの！<br>泣いちゃいたいくらいに素敵な月ですね～（笑）<br>嘘も方便って言うからね？<br>なんだっけ思い出せないのは<br>形型どうばり<br>アタシを映す鏡 なんでまだ泣いてんの？<br><br>（だいたい減退）xN<br><br>ポイして恋して それも愛して 無いしね<br>対して期待して 仕方ないね どうして？<br>全部アンタにアンタにアンタに<br>アンタにアンタにアンタに 言ってんの！<br>釣り合わないあんたと私でシミュレーション<br>そんな趣味とかまじで一切お断りです！<br>なんだっけ思い出せないのは<br>まだチグハグな2人<br>言えない言葉ばかり なんでまだ泣いてんの？<br>おしまい</p>
+                      </div>
+                    </details>
+                    <dl class="source-meta">
+                      <div><dt>词曲</dt><dd>ぴーなた</dd></div>
+                    </dl>
                   </div>
-                  <p class="med-result">可能为严重抑郁</p>
-                </article>
-
-                <article class="med-card">
-                  <h3>SCL-90 <span>症状自评</span></h3>
-                  <div class="med-rows">
-                    <div class="med-row"><span>躯体化</span><b>84</b></div>
-                    <div class="med-row"><span>强迫症状</span><b>84</b></div>
-                    <div class="med-row"><span>人际关系敏感</span><b>76</b></div>
-                    <div class="med-row"><span>抑郁</span><b>88</b></div>
-                    <div class="med-row"><span>焦虑</span><b>94</b></div>
-                    <div class="med-row"><span>敌对</span><b>77</b></div>
-                    <div class="med-row"><span>恐怖</span><b>86</b></div>
-                    <div class="med-row"><span>偏执</span><b>80</b></div>
-                    <div class="med-row"><span>精神病性</span><b>103</b></div>
-                  </div>
-                </article>
-              </div>
-              <p class="med-note">脑功能检查：目前该波谱接近焦虑及抑郁波谱。</p>
-              <p class="med-note">记录来源：个人医疗报告；此处不展开医疗机构信息。</p>
+                </li>
+              </ol>
             </div>
         </div>
       </details>
