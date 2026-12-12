@@ -5,7 +5,7 @@
   · 单文件个人主页：HTML + 内联 CSS + 页尾原生 JS。
   · 主题：雪落空山、VRChat 世界、BOOTH 小店、引用来源与安静的夜间段落。
   · 结构：首屏 → 01 档案 → 02 状态 → 03 夜谈 → 04 房间 → 05 团体 → 06 链接 → 07 更多 → 页脚。
-  · 内容来源：player.txt、Avatar&Status.txt、games.txt、Extra information.md。
+  · 内容来源：player.txt、Avatar&Status.txt、games.txt、quote.md。
 -->
 <html lang="zh-CN">
 <head>
@@ -15,7 +15,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06080d">
 <title>真白 冬雪 · 雪落空山</title>
-<meta name="description" content="真白 冬雪 / Mashiro Fuyuyuki。ISFP &amp; INFP。「众生熙攘，独我伶俜」。VRChat worlds, BOOTH shop, song references, and late-night notes.">
+<meta name="description" content="真白 冬雪 / Mashiro Fuyuyuki。ISFP &amp; INFP。「众生熙攘，独我伶俜」。VRChat worlds, BOOTH shop, quote references, and late-night notes.">
 <meta property="og:title" content="真白 冬雪 · 雪落空山">
 <meta property="og:description" content="「可是 现实 一直 生活不给我想要的答案」">
 <meta property="og:type" content="profile">
@@ -332,6 +332,7 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
 .source-idx{font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--amber);padding-top:4px}
 .source-quote{margin:0;font-family:var(--serif);font-size:clamp(.95rem,1.35vw,1.1rem);line-height:1.9;letter-spacing:.03em;color:var(--amber-bright)}
 .source-title{margin:8px 0 0;font-family:var(--serif);font-weight:400;font-size:1rem;letter-spacing:.06em;line-height:1.7;color:var(--ink)}
+.source-desc{margin:8px 0 0;font-family:var(--sans);font-size:clamp(.8rem,1.05vw,.86rem);line-height:1.9;color:var(--ink-mute)}
 .source-lyrics{margin:12px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .source-lyrics > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;font-family:var(--mono);font-size:7px;letter-spacing:.12em;color:var(--amber);text-transform:uppercase}
 .source-lyrics > summary::-webkit-details-marker{display:none}
@@ -555,7 +556,7 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
           </p>
           <div class="about-translations">
             <p lang="en"><span class="lang">EN</span>I wanna be myself who was just starting to play VRChat.<br>In a world full of people yet I feel lonely.<br>Do not stand at my grave and weep.<br>"Why, even the greatest love will die.<br>How could one never say goodbye?"</p>
-            <p lang="ja"><span class="lang">JP</span>ヴィチャを始めた頃の自分に戻りたい<br>人々が賑わう中、ただひとり孤独な私<br>ねぇ、行かないで。私と遊びましょう。お願い。<br>「気になっちゃうくらいに恋愛シミュレーション<br>そんな趣味とか無いけどね？」</p>
+            <p lang="ja"><span class="lang">JP</span>ヴィチャを始めた頃の自分に戻りたい<br>人々が賑わう中、ただひとり孤独な私<br>ねぇ、行かないで。私と遊びましょう。お願い。<br>「ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>なら、一度くらい死んじゃってもいいよね？」</p>
           </div>
           <a class="about-shop" href="https://wntsnwf.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH 小店 ↗</a>
         </div>
@@ -588,6 +589,7 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
           <li><span>Alice in Cradle</span><i>R18</i></li>
           <li><span>饿殍：明末千里行</span><i>已完结</i></li>
           <li><span>魔女的夜宴</span><i>R18 · 已完结</i></li>
+          <li><span>酒鬼女神的酒诡</span></li>
         </ul>
         <p class="games-also">ALSO / MMD · Fish! · Ecliptica · etc.</p>
       </div>
@@ -888,11 +890,11 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
             <span class="more-kicker">References / 引用</span>
             <span class="more-title">引用来源</span>
           </span>
-          <span class="more-meta">3 Songs / 默认关闭 <span class="plus" aria-hidden="true"></span></span>
+          <span class="more-meta">3 References / 默认关闭 <span class="plus" aria-hidden="true"></span></span>
         </summary>
         <div class="more-body">
           <div class="more-content">
-              <p class="source-note">以下为简介中三句引用的出处、歌词全文与制作信息，默认折叠。</p>
+              <p class="source-note">以下为简介中三句引用的出处、歌词 / 文本与制作信息，默认折叠。</p>
               <ol class="source-list">
                 <li class="source-item">
                   <span class="source-idx">S·01</span>
@@ -936,16 +938,21 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
                 <li class="source-item">
                   <span class="source-idx">S·03</span>
                   <div class="source-body">
-                    <p class="source-quote" lang="ja">「気になっちゃうくらいに恋愛シミュレーション そんな趣味とか無いけどね？」</p>
-                    <h3 class="source-title">《アンタに言ってんの！！！》</h3>
+                    <p class="source-quote" lang="ja">「ニンゲンは二度生まれる。 一度目は存在するために、二度目は生きるために。 なら、一度くらい死んじゃってもいいよね？」</p>
+                    <h3 class="source-title">《酒鬼女神的酒诡（ピューキー ゴッデス ショット トリック）》</h3>
+                    <p class="source-desc">游戏剧情发生在地狱酒吧“万魔殿”，玩家扮演彷徨的灵魂，与恶魔“梵·醺儿”进行一场以烈酒为赌注的俄罗斯轮盘赌形式的豪饮生存战。</p>
+                    <p class="source-desc">玩家需从酒精浓度各异的酒杯中选择并饮用，目标是将对手灌醉以取得胜利；也可以探索以 3D 打造的地狱酒吧场景，揭开隐藏的秘密。</p>
                     <details class="source-lyrics">
-                      <summary><span>歌词全文 / Full Lyrics</span><span class="plus" aria-hidden="true"></span></summary>
+                      <summary><span>文本节选 / Excerpts</span><span class="plus" aria-hidden="true"></span></summary>
                       <div class="lyrics-body">
-                        <p lang="ja">狂ってしまったんだ<br>脳ミソ切り離して考えて？<br>痛いのが冗談て？<br>どんな顔してるか見てみたいね？<br>少しセンチ キャバもゼロ<br>かき混ぜていっぱい！<br>凡ミスなんて平常運転です<br>アンタにアンタにアンタに<br>アンタにアンタにアンタに 言ってんの！<br>気になっちゃうくらいに恋愛シミュレーション<br>そんな趣味とか無いけどね？<br><br>前みたってその感じ（笑）<br>わかるって共感して欲しいんでしょ？<br>つまらない同じ感じ<br>かけて欲しい言葉用意して？<br>ハイハイ それも私のせいですか？<br>期待してない呆れちゃってみる<br>なんで毎回毎回同じ失敗を<br>繰り返して学ばない凡人さん<br>アンタにアンタにアンタに<br>アンタにアンタにアンタに 言ってんの！<br>泣いちゃいたいくらいに素敵な月ですね～（笑）<br>嘘も方便って言うからね？<br>なんだっけ思い出せないのは<br>形型どうばり<br>アタシを映す鏡 なんでまだ泣いてんの？<br><br>（だいたい減退）xN<br><br>ポイして恋して それも愛して 無いしね<br>対して期待して 仕方ないね どうして？<br>全部アンタにアンタにアンタに<br>アンタにアンタにアンタに 言ってんの！<br>釣り合わないあんたと私でシミュレーション<br>そんな趣味とかまじで一切お断りです！<br>なんだっけ思い出せないのは<br>まだチグハグな2人<br>言えない言葉ばかり なんでまだ泣いてんの？<br>おしまい</p>
+                        <p lang="ja"><strong>ゲーム開始</strong><br>嬉しい！ダーリン！<br>わたし、ずーっとあなたを待ってだ！<br>好き。だぁい好き。愛している。<br>もう帰さない。これからは永遠に一緒だよ？<br>わたしはファム·スール。<br>ダーリンと結ばれる運命にあるお酒の悪魔。<br>ふふ。ここはバーでわたしはお酒の悪魔。<br>つまり、ね——乾杯でもしよう？<br>愛と運命に。<br>あれ？あれあれあれあれ？<br>おかしいおかしいおかしい、おかしいよ？<br>ふつうのニンゲンなら、今ので死んでるはずだよ！?<br>地獄のお酒効かないなんで——ダーリン、<br>快楽と仲良しな、とっても堕落たニンゲン？<br>でも、大丈夫。気持ちよーくイケるまで、<br>わたしが手伝ってあげるから！<br>地獄のお酒に酔って、溺れて、<br>ぜんぶ吐き出して……。<br>——死のう？死んでよ。死んじゃおうよ。<br>そうしたら、永遠にわたしと一緒だよ？<br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>なら、一度くらい死んじゃってもいいよね？</p>
+                        <p lang="ja"><strong>お酒の悪魔</strong><br>ニンゲンは不幸だ。<br>理不尽に始まり、理不尽に苦しみ、理不尽に終わる。<br>それは彼らの現実。<br>現実に抗おうとしても、絶望と忘却の中で腐り、<br>果てには全てを呪い、悪魔に救いを求める。<br>一時の慰みのために、魂を捧げることになろうと思う。<br>——命を選べ？<br>——罪の報酬は死？<br>——悪魔に抵抗せよ？<br>正しさは説かれている。<br>だけど、正しさでは救えない魂がある。<br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>なら、存在しているだけで充分ではないか？<br>正しい生を否定し、地獄へ堕ちようと思う。<br>私は悪魔だ。<br>だけど、私にしか救えない魂がある。<br>そうだよね、ダーリン？</p>
+                        <p lang="ja"><strong>失楽園</strong><br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>現実がお辛い？生きるのがしんどい？<br>ふふ、なら、二度目なんて、後回しでもいいよね？<br>ダーリン——とりあえず、乾杯！<br>ずーっと、ずーっと一緒にいようね？</p>
                       </div>
                     </details>
                     <dl class="source-meta">
-                      <div><dt>词曲</dt><dd>ぴーなた</dd></div>
+                      <div><dt>开发者</dt><dd>Alliance Arts, WHO YOU</dd></div>
+                      <div><dt>发行商</dt><dd>Alliance Arts</dd></div>
                     </dl>
                   </div>
                 </li>
