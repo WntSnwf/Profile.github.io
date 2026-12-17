@@ -331,6 +331,11 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
 .source-lyrics > summary:focus-visible{outline:1px solid var(--amber);outline-offset:2px}
 .lyrics-body{padding:1px 0 14px}
 .lyrics-body p{margin:0;font-family:var(--serif);font-size:clamp(.8rem,1.1vw,.9rem);line-height:2;letter-spacing:.02em;color:var(--ink-mute)}
+.ending-group{margin:16px 0 0;font-family:var(--mono);font-size:8px;font-weight:400;letter-spacing:.16em;color:var(--amber);text-transform:uppercase}
+.ending-group:first-child{margin-top:4px}
+.ending{margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
+.ending-name{margin:0;font-family:var(--serif);font-size:.94rem;font-weight:400;letter-spacing:.03em;line-height:1.7;color:var(--ink)}
+.ending-how{margin:5px 0 0;font-family:var(--sans);font-size:.8rem;line-height:1.85;letter-spacing:.01em;color:var(--ink-mute)}
 .source-meta{display:grid;gap:4px;margin:10px 0 0}
 .source-meta div{display:grid;grid-template-columns:96px 1fr;gap:10px;font-family:var(--mono);font-size:7px;line-height:1.8;color:var(--ink-mute)}
 .source-meta dt{color:var(--ink-mute)}
@@ -888,7 +893,7 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
         </summary>
         <div class="more-body">
           <div class="more-content">
-              <p class="source-note">以下为简介中三句引用的出处、歌词 / 台词 / 文本与制作信息，默认折叠。</p>
+              <p class="source-note">以下为简介中三句引用的出处、歌词 / 台词 / 文本、结局与制作信息，默认折叠。</p>
               <ol class="source-list">
                 <li class="source-item">
                   <span class="source-idx">S·01</span>
@@ -934,11 +939,62 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
                     <details class="source-lyrics">
                       <summary><span>文本节选 / Excerpts</span><span class="plus" aria-hidden="true"></span></summary>
                       <div class="lyrics-body">
-                        <p lang="ja"><strong>ゲーム開始</strong><br>嬉しい！ダーリン！<br>わたし、ずーっとあなたを待ってだ！<br>好き。だぁい好き。愛している。<br>もう帰さない。これからは永遠に一緒だよ？<br>わたしはファム·スール。<br>ダーリンと結ばれる運命にあるお酒の悪魔。<br>ふふ。ここはバーでわたしはお酒の悪魔。<br>つまり、ね——乾杯でもしよう？<br>愛と運命に。<br>あれ？あれあれあれあれ？<br>おかしいおかしいおかしい、おかしいよ？<br>ふつうのニンゲンなら、今ので死んでるはずだよ！?<br>地獄のお酒効かないなんで——ダーリン、<br>快楽と仲良しな、とっても堕落たニンゲン？<br>でも、大丈夫。気持ちよーくイケるまで、<br>わたしが手伝ってあげるから！<br>地獄のお酒に酔って、溺れて、<br>ぜんぶ吐き出して……。<br>——死のう？死んでよ。死んじゃおうよ。<br>そうしたら、永遠にわたしと一緒だよ？<br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>なら、一度くらい死んじゃってもいいよね？</p>
+                        <p lang="ja"><strong>ゲーム開始</strong><br>嬉しい！ダーリン！<br>わたし、ずーっとあなたを待ってた！<br>好き。だぁい好き。愛している。<br>もう帰さない。これからは永遠に一緒だよ？<br>わたしはファム·スール。<br>ダーリンと結ばれる運命にあるお酒の悪魔。<br>ふふ。ここはバーでわたしはお酒の悪魔。<br>つまり、ね——乾杯でもしよう？<br>愛と運命に。<br>あれ？あれあれあれあれ？<br>おかしいおかしいおかしい、おかしいよ？<br>ふつうのニンゲンなら、今ので死んでるはずだよ！?<br>地獄のお酒効かないなんで——ダーリン、<br>快楽と仲良しな、とっても堕落したニンゲン？<br>でも、大丈夫。気持ちよーくイケるまで、<br>わたしが手伝ってあげるから！<br>地獄のお酒に酔って、溺れて、<br>ぜんぶ吐き出して……。<br>——死のう？死んでよ。死んじゃおうよ。<br>そうしたら、永遠にわたしと一緒だよ？<br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>なら、一度くらい死んじゃってもいいよね？</p>
                         <p lang="ja"><strong>お酒の悪魔</strong><br>ニンゲンは不幸だ。<br>理不尽に始まり、理不尽に苦しみ、理不尽に終わる。<br>それは彼らの現実。<br>現実に抗おうとしても、絶望と忘却の中で腐り、<br>果てには全てを呪い、悪魔に救いを求める。<br>一時の慰みのために、魂を捧げることになろうと思う。<br>——命を選べ？<br>——罪の報酬は死？<br>——悪魔に抵抗せよ？<br>正しさは説かれている。<br>だけど、正しさでは救えない魂がある。<br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>なら、存在しているだけで充分ではないか？<br>正しい生を否定し、地獄へ堕ちようと思う。<br>私は悪魔だ。<br>だけど、私にしか救えない魂がある。<br>そうだよね、ダーリン？</p>
-                        <p lang="ja"><strong>ゲーム終了</strong><br>ダメ。もう、吐き出せるものも、ないみたい。<br>……わたしじゃ、あなたに、勝てない……。<br>もう悪魔のちからじゃ——地獄のお酒じゃ、あなたの魂を死なせることも救いこともできないみたい。<br>ダーリン。あなたの魂は強くなった。<br>現実のつらさに抗えるくらいに。<br>地獄のお酒じゃ、酔って、死ねないくらいに。<br>あなたはもう、わたしなんかいなくても、生きていける。<br>ううん。わたしなんかがいないほうが、あなたに健やかに生きていける。<br>……。<br>あなたの運命はあなたのもの。<br>悪魔は、ニンゲンの自由意志を尊ぶから。<br>パンデモニウム。わたしたちの地獄。<br>物語の結末——わたしたちの運命は、せっかくだからグラスで選ばない？<br><br>（乾杯を続ける）<br><br>どうして？<br><br>（あなたには、わかっている。<br>乾杯を交わしているあいだ、魂はたしかにここにあるのだと。<br>たとえ、ここが地獄で、相手が悪魔であろうとも。<br>あなたは世界に、在るのだ。）<br><br>それじゃあ、カンパイでもしようか？</p>
-                        <p lang="ja"><strong>Happy End - PARADISE LOST</strong><br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>現実がお辛い？生きるのがしんどい？<br>ふふ、なら、二度目なんて、後回しでもいいよね？<br>ダーリン——とりあえず、乾杯！<br>ずーっと、ずーっと一緒にいようね？</p>
-                        <p lang="ja"><strong>(TRUE) Happy End - A TOAST TO HELL</strong><br>あはは。おめでとう、ダーリン。<br>でも、ちょっと楽しみ過ぎちゃったみたい。<br>——地獄のお酒も、ついに品切れ。<br>……わたしたちの地獄は、楽しかった……？<br>地獄を堪能できた？<br>（ダーリン。わたし、あなたと乾杯できることが幸せ。<br>——存在してくれて、ありがとう。）</p>
+                        <p lang="ja"><strong>ゲーム終了</strong><br>ダメ。もう、吐き出せるものも、ないみたい。<br>……わたしじゃ、あなたに、勝てない……。<br>もう悪魔のちからじゃ——地獄のお酒じゃ、あなたの魂を死なせることも救いこともできないみたい。<br>ダーリン。あなたの魂は強くなった。<br>現実のつらさに抗えるくらいに。<br>地獄のお酒じゃ、酔って、死ねないくらいに。<br>あなたはもう、わたしなんかいなくても、生きていける。<br>ううん。わたしなんかがいないほうが、あなたは健やかに生きていける。<br>……。<br>あなたの運命はあなたのもの。<br>悪魔は、ニンゲンの自由意志を尊ぶから。<br>パンデモニウム。わたしたちの地獄。<br>物語の結末——わたしたちの運命は、せっかくだからグラスで選ばない？<br><br>（乾杯を続ける）<br><br>どうして？<br><br>（あなたには、わかっている。<br>乾杯を交わしているあいだ、魂はたしかにここにあるのだと。<br>たとえ、ここが地獄で、相手が悪魔であろうとも。<br>あなたは世界に、在るのだ。）<br><br>それじゃあ、カンパイでもしようか？</p>
+                        <p lang="ja"><strong>Happy End - 失乐园/PARADISE LOST</strong><br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>現実がお辛い？生きるのがしんどい？<br>ふふ、なら、二度目なんて、後回しでもいいよね？<br>ダーリン——とりあえず、乾杯！<br>ずーっと、ずーっと一緒にいようね？</p>
+                        <p lang="ja"><strong>Happy End - 为地狱干杯/A TOAST TO HELL</strong><br>あはは。おめでとう、ダーリン。<br>でも、ちょっと楽しみ過ぎちゃったみたい。<br>——地獄のお酒も、ついに品切れ。<br>……わたしたちの地獄は、楽しかった……？<br>地獄を堪能できた？<br>（ダーリン。わたし、あなたと乾杯できることが幸せ。<br>——存在してくれて、ありがとう。）</p>
+                      </div>
+                    </details>
+                    <details class="source-lyrics source-endings">
+                      <summary><span>全结局与达成方法 / Endings &amp; Unlock</span><span class="plus" aria-hidden="true"></span></summary>
+                      <div class="lyrics-body endings-body">
+                        <h4 class="ending-group">Happy End</h4>
+                        <article class="ending">
+                          <h5 class="ending-name">失乐园 / PARADISE LOST</h5>
+                          <p class="ending-how">达成方式：在等级4第3轮胜利后选择“继续干杯”（进入等级4的方法：同时持有“女神碎片”“白银之钥”“黄金之钥”，并与醺儿对话选择“想封闭地狱”，且在之后的动画中选择“吞下现实的痛苦”）</p>
+                        </article>
+                        <article class="ending">
+                          <h5 class="ending-name">为地狱干杯 / A TOAST TO HELL</h5>
+                          <p class="ending-how">达成方式：解锁地狱的99场对决（需要达成结局“失乐园/PARADISE LOST”）后在第99轮胜利</p>
+                        </article>
+                        <h4 class="ending-group">其他结局</h4>
+                        <article class="ending">
+                          <h5 class="ending-name">Bad End - 永劫沉沦 / PERDITION</h5>
+                          <p class="ending-how">达成方式：在没有剩余生命时输给醺儿（醉酒度超过上限）</p>
+                        </article>
+                        <article class="ending">
+                          <h5 class="ending-name">Bad End - 甜心已死 / DARLING DEAD</h5>
+                          <p class="ending-how">达成方式：醉酒度超过上限10以上且有剩余生命的情况下从厕所返回时概率触发</p>
+                        </article>
+                        <article class="ending">
+                          <h5 class="ending-name">Bad End - 自我亵渎 / SELF POLLUSION</h5>
+                          <p class="ending-how">达成方式：使用卡牌“冷静”将醉酒度上限降为0</p>
+                        </article>
+                        <article class="ending">
+                          <h5 class="ending-name">True End? - 重见繁星 / RIVEDER LE STELLE</h5>
+                          <p class="ending-how">达成方式：在等级1,2第3轮胜利后与镜子对话获得白银/黄金之钥，随后醺儿会将钥匙吞下，进入等级3，使她吐出钥匙后对话，选择“想开门”</p>
+                        </article>
+                        <article class="ending">
+                          <h5 class="ending-name">Bad End - 心生地狱 / BEHOLD, HELL IS WITHIN YOU</h5>
+                          <p class="ending-how">达成方式：醺儿吐出钥匙后对话，选择“想封闭地狱”。若持有“女神碎片”，则之后的动画中选择“畏惧现实的痛苦”</p>
+                        </article>
+                        <article class="ending">
+                          <h5 class="ending-name">Bad End - 为你沉醉 / LUSSURIA</h5>
+                          <p class="ending-how">达成方式：进入醺儿的房间3次（进房方法：使醺儿的醉酒度超过上限10以上）</p>
+                        </article>
+                        <article class="ending">
+                          <h5 class="ending-name">Bad End - 极寒冰狱 / COCYTUS</h5>
+                          <p class="ending-how">达成方式：与厕所镜子中的“受诅咒之魂”对话三次（每次进入厕所仅可对话一次），其他条件与结局“重见繁星/RIVEDER LE STELLE”相同</p>
+                        </article>
+                        <article class="ending">
+                          <h5 class="ending-name">Bad End - 潘多拉魔盒 / PANDORA'S BOX</h5>
+                          <p class="ending-how">达成方式：在醺儿的房间中找到第一幅画：酒魔，随后在厕所找到第二幅画：腐败，随后在大厅盔甲旁找到第三幅画：丰饶女神</p>
+                        </article>
+                        <article class="ending">
+                          <h5 class="ending-name">True End - 女神重临 / GODDESS REGAINED</h5>
+                          <p class="ending-how">达成方式：使用卡牌“呕吐之吻”击败醺儿后获得“女神碎片”，随后在等级4第3轮胜利后选择“封闭地狱”</p>
+                        </article>
                       </div>
                     </details>
                     <dl class="source-meta">
