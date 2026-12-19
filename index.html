@@ -245,7 +245,6 @@ main{position:relative;z-index:2}
 .state-en{display:block;margin-top:3px;font-family:var(--mono);font-size:7px;letter-spacing:.16em;color:var(--ink-mute);text-transform:uppercase}
 .state-value{display:flex;align-items:center;gap:6px;margin-top:11px;font-family:var(--mono);font-size:8px;letter-spacing:.06em;line-height:1.6;color:var(--ink-soft)}
 .state-value i{width:4px;height:4px;border-radius:50%;background:var(--tint);box-shadow:0 0 8px var(--tint);flex:none}
-.state-value--long{font-size:7px;letter-spacing:.02em;line-height:1.7}
 
 /* 4.3 夜谈 */
 .notes-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
@@ -609,7 +608,7 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
         <p class="note">点击卡片切换状态。</p>
       </div>
 
-      <div class="states-grid" role="group" aria-label="六种状态">
+      <div class="states-grid" role="group" aria-label="七种状态">
         <button class="state-card reveal" type="button" data-state="nemesis" aria-pressed="true"
           style="--tint:#a9c7e8;--d:0ms">
           <span class="state-media">
@@ -673,14 +672,28 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
           </span>
         </button>
 
-        <div class="state-card-wrap reveal" style="--tint:#e7b3c4;--d:280ms">
+        <button class="state-card reveal" type="button" data-state="azuki" aria-pressed="false"
+          style="--tint:#d9a6a6;--d:280ms">
+          <span class="state-media">
+            <img src="avatars/azuki.jpg" alt="" width="760" height="760" loading="lazy">
+            <span class="state-now" aria-hidden="true">现在</span>
+          </span>
+          <span class="state-body">
+            <span class="state-idx">State 05</span>
+            <span class="state-name" lang="ja">アズキ</span>
+            <span class="state-en">Azuki</span>
+            <span class="state-value"><i aria-hidden="true"></i>Active</span>
+          </span>
+        </button>
+
+        <div class="state-card-wrap reveal" style="--tint:#e7b3c4;--d:350ms">
           <button class="state-card" type="button" data-state="kaguya" aria-pressed="false">
             <span class="state-media">
               <img src="avatars/kaguya.jpg" alt="" width="760" height="760" loading="lazy">
               <span class="state-now" aria-hidden="true">现在</span>
             </span>
             <span class="state-body">
-              <span class="state-idx">State 05</span>
+              <span class="state-idx">State 06</span>
               <span class="state-name" lang="ja">輝夜 / ピンク輝夜</span>
               <span class="state-en">Kaguya / Pink Kaguya</span>
               <span class="state-value"><i aria-hidden="true"></i>MMD</span>
@@ -694,17 +707,17 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
           </button>
         </div>
 
-        <div class="state-card-wrap reveal" style="--tint:#b7cfe6;--d:350ms">
+        <div class="state-card-wrap reveal" style="--tint:#b7cfe6;--d:420ms">
           <button class="state-card" type="button" data-state="hikarun" aria-pressed="false">
             <span class="state-media">
               <img src="avatars/hikarun.jpg" alt="" width="760" height="760" loading="lazy">
               <span class="state-now" aria-hidden="true">现在</span>
             </span>
             <span class="state-body">
-              <span class="state-idx">State 06</span>
+              <span class="state-idx">State 07</span>
               <span class="state-name" lang="ja">ひかるん / キプフェル / 黒いキプフェル</span>
               <span class="state-en">Hikarun / Kipfel / Black Kipfel</span>
-              <span class="state-value state-value--long"><i aria-hidden="true"></i>You may not lucky enough to find I'm using these avatar.</span>
+              <span class="state-value"><i aria-hidden="true"></i>Rare</span>
             </span>
           </button>
           <button class="state-swap" type="button" aria-label="切换 ひかるん / キプフェル / 黒いキプフェル 的图片，第 1 / 3 张">
@@ -1166,8 +1179,9 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
     elusion: { name: 'エルシオン', en: 'Elusion', state: 'Nihilistic or Lonely', img: 'avatars/elusion.jpg', color: '#c3b2ee' },
     ryumii: { name: 'リュミィ / アキラ', en: 'Ryumii / Akira', state: 'Random', img: 'avatars/ryumii.png', color: '#e7b3c4' },
     melvii: { name: 'メルヴィ', en: 'Melvii', state: 'Game', img: 'avatars/melvii.jpg', color: '#e6c79a' },
+    azuki: { name: 'アズキ', en: 'Azuki', state: 'Active', img: 'avatars/azuki.jpg', color: '#d9a6a6' },
     kaguya: { name: '輝夜 / ピンク輝夜', en: 'Kaguya / Pink Kaguya', state: 'MMD', img: 'avatars/kaguya.jpg', color: '#e7b3c4' },
-    hikarun: { name: 'ひかるん / キプフェル / 黒いキプフェル', en: 'Hikarun / Kipfel / Black Kipfel', state: "You may not lucky enough to find I'm using these avatar.", shortState: 'Rare', img: 'avatars/hikarun.jpg', color: '#b7cfe6' }
+    hikarun: { name: 'ひかるん / キプフェル / 黒いキプフェル', en: 'Hikarun / Kipfel / Black Kipfel', state: 'Rare', img: 'avatars/hikarun.jpg', color: '#b7cfe6' }
   };
   const SWAP_IMAGES = {
     ryumii: ['avatars/ryumii.png', 'avatars/akira.jpg'],
