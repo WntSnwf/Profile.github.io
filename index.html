@@ -262,7 +262,9 @@ main{position:relative;z-index:2}
 /* 4.4 房间 */
 .rooms-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
 .rooms-intro .note{max-width:36ch;text-align:right;flex:none}
-.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.game-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.game-intro .note{max-width:36ch;text-align:right;flex:none}
+.room-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .room-card{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);background:linear-gradient(170deg,rgba(16,23,33,.58),rgba(7,10,16,.3));overflow:hidden;transition:transform .4s ease,border-color .35s ease,box-shadow .4s ease}
 .room-card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 30px 70px -45px rgba(0,0,0,.95)}
 .room-visual{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:#0a0f16}
@@ -335,6 +337,26 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
 .ending{margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line)}
 .ending-name{margin:0;font-family:var(--serif);font-size:.94rem;font-weight:400;letter-spacing:.03em;line-height:1.7;color:var(--ink)}
 .ending-how{margin:5px 0 0;font-family:var(--sans);font-size:.8rem;line-height:1.85;letter-spacing:.01em;color:var(--ink-mute)}
+.ending-note{margin:5px 0 0;font-family:var(--mono);font-size:8px;line-height:1.8;letter-spacing:.02em;color:var(--ink-mute)}
+.text-entry{margin:0;padding:14px 0;border-top:1px solid var(--line)}
+.text-entry:first-child{border-top:0;padding-top:4px}
+.text-entry h4{margin:0;font-family:var(--serif);font-size:1rem;font-weight:400;letter-spacing:.06em;line-height:1.7;color:var(--ink)}
+.text-entry h5{margin:14px 0 0;font-family:var(--mono);font-size:8px;font-weight:400;letter-spacing:.14em;color:var(--amber);text-transform:uppercase}
+.text-entry p{margin:8px 0 0;font-family:var(--serif);font-size:clamp(.8rem,1.1vw,.88rem);line-height:2;letter-spacing:.02em;color:var(--ink-mute)}
+.text-entry .text-bullet{color:var(--ink-soft)}
+.ach-group{margin:14px 0 0}
+.ach-group:first-child{margin-top:4px}
+.ach-group-title{margin:0;font-family:var(--mono);font-size:8px;font-weight:400;letter-spacing:.16em;color:var(--amber);text-transform:uppercase}
+.ach-group-note{margin:6px 0 0;font-family:var(--mono);font-size:8px;line-height:1.8;color:var(--ink-mute)}
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:10px}
+.achievement{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:9px;border:1px solid var(--line);background:rgba(8,12,19,.28)}
+.ach-icon{width:38px;height:38px;object-fit:contain;border:1px solid var(--line);background:rgba(6,8,13,.4)}
+.ach-copy{min-width:0}
+.ach-name{margin:0;font-family:var(--serif);font-size:.92rem;font-weight:400;letter-spacing:.03em;line-height:1.6;color:var(--ink)}
+.ach-name span{margin-left:5px;font-family:var(--mono);font-size:7px;letter-spacing:.04em;color:var(--ink-mute)}
+.ach-desc{margin:4px 0 0;font-family:var(--serif);font-size:.8rem;line-height:1.8;color:var(--ink-soft)}
+.ach-how{margin:4px 0 0;font-family:var(--mono);font-size:7px;line-height:1.8;color:var(--ink-mute)}
+.ach-note{margin:4px 0 0;font-family:var(--mono);font-size:7px;line-height:1.8;color:var(--ink-mute)}
 .source-meta{display:grid;gap:4px;margin:10px 0 0}
 .source-meta div{display:grid;grid-template-columns:96px 1fr;gap:10px;font-family:var(--mono);font-size:7px;line-height:1.8;color:var(--ink-mute)}
 .source-meta dt{color:var(--ink-mute)}
@@ -342,6 +364,8 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
 .source-meta dd a{border-bottom:1px solid var(--line);color:var(--ink-soft)}
 .source-meta dd a:hover{color:var(--amber-bright);border-color:var(--amber)}
 .source-note{margin:14px 0 0;font-family:var(--mono);font-size:8px;line-height:1.9;letter-spacing:.02em;color:var(--ink-mute)}
+.source-note a{color:var(--amber-bright);border-bottom:1px solid rgba(230,199,154,.35)}
+.source-note a:hover{color:var(--amber);border-color:var(--amber)}
 .source-note:first-child{margin-top:18px}
 
 
@@ -359,11 +383,77 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
 .foot-bottom a:hover{color:var(--amber)}
 
 /* ============================================================
+   Intro：进入时的雪幕
+   ============================================================ */
+body.intro-open{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:#04070d;color:var(--ink);isolation:isolate}
+.intro.is-leaving{background:transparent;pointer-events:none}
+.intro-shade{position:absolute;top:0;bottom:0;width:50.2%;z-index:1;transition:transform .7s cubic-bezier(.78,0,.2,1);will-change:transform}
+.intro-shade--l{left:0;background:radial-gradient(120% 90% at 10% 10%,rgba(29,43,64,.7),transparent 62%),radial-gradient(90% 70% at 80% 100%,rgba(230,199,154,.08),transparent 72%),linear-gradient(160deg,#080d16,#03060b 72%)}
+.intro-shade--r{right:0;background:radial-gradient(110% 85% at 90% 84%,rgba(68,87,119,.5),transparent 66%),radial-gradient(80% 60% at 0% 18%,rgba(170,198,230,.08),transparent 72%),linear-gradient(160deg,#070c15,#03060b 72%)}
+.intro-shade--l::after,.intro-shade--r::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(230,199,154,.52) 28%,rgba(230,199,154,.52) 72%,transparent);box-shadow:0 0 20px rgba(230,199,154,.22)}
+.intro-shade--l::after{right:0}
+.intro-shade--r::after{left:0}
+.intro-glow{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .35s ease;background:radial-gradient(40% 45% at 24% 28%,rgba(169,199,232,.14),transparent 70%),radial-gradient(35% 40% at 76% 72%,rgba(230,199,154,.11),transparent 70%),radial-gradient(50% 60% at 50% 100%,rgba(216,167,177,.08),transparent 72%)}
+.intro-grain{position:absolute;inset:0;z-index:4;width:100%;height:100%;opacity:.06;mix-blend-mode:overlay;pointer-events:none;transition:opacity .35s ease}
+.intro-kanji{position:absolute;right:clamp(-2vw,2vw,4vw);top:50%;transform:translateY(-52%);z-index:2;font-family:var(--serif);font-weight:300;font-size:clamp(18rem,47vw,48rem);line-height:1;color:rgba(235,243,252,.035);pointer-events:none;user-select:none;animation:introOpacity 1.6s .7s both}
+.intro-mountain{position:absolute;left:0;bottom:0;z-index:2;width:100%;height:clamp(150px,29vh,290px);pointer-events:none;opacity:0;animation:introMountain 1.25s .65s both}
+.intro-mountain path{fill:rgba(169,199,232,.08)}
+.intro-mountain path:last-child{fill:rgba(8,13,21,.52)}
+.intro-snow{position:absolute;inset:0;z-index:3;width:100%;height:100%;pointer-events:none;transition:opacity .35s ease}
+.intro-frame{position:absolute;inset:clamp(14px,2.2vw,30px);z-index:6;border:1px solid rgba(230,199,154,.14);pointer-events:none;animation:introFade 1.2s .2s both;transition:opacity .35s ease}
+.intro-content{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(90px,12vh,140px) var(--gutter) clamp(70px,10vh,110px);text-align:center;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.intro-brand{position:absolute;top:clamp(30px,4.2vw,52px);left:clamp(34px,5vw,62px);display:flex;align-items:center;gap:10px;animation:introFade .6s .15s both}
+.intro-brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(230,199,154,.45);border-radius:50%;font-family:var(--serif);font-size:14px;color:var(--amber-bright);background:rgba(6,10,16,.25)}
+.intro-brand-text{display:flex;flex-direction:column;gap:2px;text-align:left}
+.intro-brand-text b{font-family:var(--mono);font-size:8px;font-weight:400;letter-spacing:.3em;color:var(--ink-soft)}
+.intro-brand-text small{font-family:var(--mono);font-size:6px;letter-spacing:.24em;color:var(--ink-mute)}
+.intro-skip{position:absolute;top:clamp(30px,4.2vw,52px);right:clamp(34px,5vw,62px);padding:7px 12px;border:1px solid rgba(230,199,154,.22);background:rgba(6,10,16,.35);font-family:var(--mono);font-size:8px;letter-spacing:.14em;color:var(--ink-mute);cursor:pointer;pointer-events:auto;transition:border-color .25s ease,color .25s ease,background .25s ease;animation:introFade .5s .25s both}
+.intro-skip:hover,.intro-skip:focus-visible{border-color:var(--amber);color:var(--amber-bright);background:rgba(230,199,154,.06);outline:none}
+.intro-center{display:flex;flex-direction:column;align-items:center;max-width:100%}
+.intro-kicker{margin:0;font-family:var(--mono);font-size:8px;letter-spacing:.34em;color:var(--amber);text-transform:uppercase;animation:introFade .65s .35s both}
+.intro-name{display:flex;align-items:baseline;justify-content:center;gap:.1em;margin:14px 0 0;font-family:var(--serif);font-size:clamp(3.3rem,10vw,8rem);font-weight:300;line-height:1;letter-spacing:.14em;color:var(--ink);text-shadow:0 0 55px rgba(169,199,232,.18);animation:none}
+.intro-name span{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(8px);animation:introChar .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(450ms + var(--i) * 100ms)}
+.intro-name .intro-space{width:.16em;opacity:1;transform:none;filter:none;animation:none}
+.intro-reading{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:18px 0 0;font-family:var(--sans);font-size:clamp(10px,1.1vw,12px);letter-spacing:.12em;color:var(--ink-soft);animation:introFade .65s .75s both}
+.intro-reading i{font-style:normal;color:var(--ink-mute)}
+.intro-rule{position:relative;display:block;width:min(260px,42vw);height:1px;margin:26px 0 18px;background:linear-gradient(90deg,transparent,rgba(230,199,154,.8),transparent);transform-origin:center;animation:introRule .85s .85s both}
+.intro-rule::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;border:1px solid var(--amber);transform:translate(-50%,-50%) rotate(45deg)}
+.intro-sub{margin:0;font-family:var(--mono);font-size:8px;letter-spacing:.28em;color:var(--ink-mute);text-transform:uppercase;animation:introFade .55s 1s both}
+.intro.is-leaving .intro-shade--l{transform:translateX(-101%)}
+.intro.is-leaving .intro-shade--r{transform:translateX(101%)}
+.intro.is-leaving .intro-content{opacity:0;transform:translateY(-6px)}
+.intro.is-leaving .intro-frame,.intro.is-leaving .intro-kanji,.intro.is-leaving .intro-mountain{animation:none}
+.intro.is-leaving .intro-glow,.intro.is-leaving .intro-grain,.intro.is-leaving .intro-kanji,.intro.is-leaving .intro-mountain,.intro.is-leaving .intro-snow,.intro.is-leaving .intro-frame{opacity:0}
+@keyframes introFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes introOpacity{from{opacity:0}to{opacity:1}}
+@keyframes introChar{from{opacity:0;transform:translateY(.4em);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes introRule{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes introMountain{from{opacity:0;transform:translateY(34px)}to{opacity:.62;transform:none}}
+@media (max-width:760px){
+  .intro-name{font-size:clamp(3rem,15vw,5.2rem);letter-spacing:.1em}
+  .intro-content{padding-top:110px;padding-bottom:70px}
+  .intro-brand,.intro-skip{top:24px}
+  .intro-brand{left:26px}
+  .intro-skip{right:26px}
+  .intro-frame{inset:12px}
+  .intro-reading{font-size:10px}
+  .intro-sub{font-size:7px}
+}
+@media (max-height:620px){
+  .intro-content{padding-top:72px;padding-bottom:42px}
+  .intro-name{font-size:clamp(2.5rem,8vh,5rem)}
+  .intro-rule{margin:16px 0 10px}
+  .intro-reading{margin-top:10px}
+}
+
+/* ============================================================
    6. 入场动画 / 响应式
    ============================================================ */
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
 .js .reveal.is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
+  .intro{display:none !important}
   .js .reveal{opacity:1;transform:none;transition:none}
   .hero-copy,.portrait,.ambient span,.scroll-cue i::after,.dot{animation:none !important}
   html{scroll-behavior:auto}
@@ -371,6 +461,7 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
 @media (max-width:1100px){
   .states-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .state-media{aspect-ratio:4/3}
+  .room-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:980px){
   .nav,.status-chip{display:none}
@@ -390,8 +481,8 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
   .sec-head{align-items:flex-start}
   .sec-sub{margin-left:0;width:100%;text-align:left;padding-bottom:0;margin-top:-2px}
   .sec-idx{padding-bottom:2px}
-  .states-intro,.notes-intro,.rooms-intro,.groups-intro{flex-direction:column;align-items:flex-start;gap:8px}
-  .states-intro .note,.notes-intro .note,.rooms-intro .note,.groups-intro .note{text-align:left;max-width:100%}
+  .states-intro,.notes-intro,.rooms-intro,.groups-intro,.game-intro{flex-direction:column;align-items:flex-start;gap:8px}
+  .states-intro .note,.notes-intro .note,.rooms-intro .note,.groups-intro .note,.game-intro .note{text-align:left;max-width:100%}
   .log-row{grid-template-columns:1fr;gap:8px;padding:26px 0}
   .log-time{padding-top:0}
   .room-grid,.link-grid{grid-template-columns:1fr}
@@ -402,6 +493,7 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
   .mountain{height:150px;opacity:.6}
   .games-list{grid-template-columns:1fr}
   .source-item{grid-template-columns:30px 1fr;padding:14px}
+  .ach-grid{grid-template-columns:1fr}
   .source-meta div{grid-template-columns:82px 1fr}
   .more-panel > summary{padding:20px}
   .more-meta{font-size:7px;gap:8px}
@@ -419,6 +511,7 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
   .portrait{width:min(82vw,320px)}
 }
 </style>
+<noscript><style>.intro{display:none!important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容 / Skip to content</a>
@@ -431,6 +524,40 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
   <rect width="100%" height="100%" filter="url(#grainFilter)"/>
 </svg>
 <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<!-- 开场动画：雪幕 -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="开场动画">
+  <div class="intro-shade intro-shade--l" aria-hidden="true"></div>
+  <div class="intro-shade intro-shade--r" aria-hidden="true"></div>
+  <div class="intro-glow" aria-hidden="true"></div>
+  <svg class="intro-grain" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <filter id="introGrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter>
+    <rect width="100%" height="100%" filter="url(#introGrain)"/>
+  </svg>
+  <div class="intro-kanji" aria-hidden="true">雪</div>
+  <svg class="intro-mountain" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,300 L120,238 L210,272 L330,170 L430,232 L560,138 L690,252 L820,190 L960,282 L1080,208 L1200,262 L1320,198 L1440,248 L1440,360 L0,360 Z"/>
+    <path d="M0,330 L160,278 L280,312 L420,228 L540,300 L700,218 L840,310 L1000,248 L1160,320 L1300,258 L1440,308 L1440,360 L0,360 Z"/>
+  </svg>
+  <canvas class="intro-snow" id="introSnow" aria-hidden="true"></canvas>
+  <div class="intro-frame" aria-hidden="true"></div>
+  <div class="intro-content">
+    <div class="intro-brand">
+      <span class="intro-brand-mark" aria-hidden="true">雪</span>
+      <span class="intro-brand-text"><b>SNOWFALL</b><small>雪落空山</small></span>
+    </div>
+    <div class="intro-center">
+      <p class="intro-kicker">Snowfall · 雪落空山 · VRChat</p>
+      <div class="intro-name" role="heading" aria-level="1" aria-label="真白 冬雪">
+        <span style="--i:0" aria-hidden="true">真</span><span style="--i:1" aria-hidden="true">白</span><span class="intro-space" aria-hidden="true"></span><span style="--i:2" aria-hidden="true">冬</span><span style="--i:3" aria-hidden="true">雪</span>
+      </div>
+      <p class="intro-reading"><span lang="ja">ましろ ふゆゆき</span><i aria-hidden="true">·</i><span>Mashiro Fuyuyuki</span></p>
+      <span class="intro-rule" aria-hidden="true"></span>
+      <p class="intro-sub">Snowfall · VRChat · BOOTH</p>
+    </div>
+    <button class="intro-skip" id="introSkip" type="button" aria-label="跳过开场动画">跳过 / Skip</button>
+  </div>
+</div>
 
 <!-- 固定顶栏 -->
 <header class="site-head" id="siteHead">
@@ -446,6 +573,7 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
     <a href="#rooms">房间</a>
     <a href="#groups">团体</a>
     <a href="#links">链接</a>
+    <a href="#game">游戏</a>
     <a href="#more">更多</a>
   </nav>
   <a class="status-chip" href="#states" aria-label="查看当前状态">
@@ -468,6 +596,7 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
     <li><a href="#rooms">房间<i>ROOMS</i></a></li>
     <li><a href="#groups">团体<i>GROUPS</i></a></li>
     <li><a href="#links">链接<i>LINKS</i></a></li>
+    <li><a href="#game">游戏<i>GAME</i></a></li>
     <li><a href="#more">更多<i>MORE</i></a></li>
   </ul>
 </div>
@@ -502,7 +631,7 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
 
         <div class="hero-actions">
           <a class="btn primary" href="#notes">进入夜谈 <span aria-hidden="true">↓</span></a>
-          <a class="btn" href="#rooms">两个房间</a>
+          <a class="btn" href="#rooms">三个房间</a>
           <a class="btn" href="https://wntsnwf.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH 小店 ↗</a>
         </div>
       </div>
@@ -781,8 +910,8 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
       </header>
 
       <div class="rooms-intro reveal">
-        <p class="lead">两个还开着的房间。</p>
-        <p class="note">做了两个地图。它们都还在。</p>
+        <p class="lead">三个房间。</p>
+        <p class="note">做了三个地图。它们都还在。</p>
       </div>
 
       <div class="room-grid">
@@ -809,6 +938,19 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
             <p>一个人的房间。</p>
             <span class="room-open">Open in VRChat ↗</span>
             <span class="room-id">wrld_bdd6b6c8-7c5f-488a-ac76-5152aece1d28</span>
+          </div>
+        </a>
+
+        <a class="room-card reveal" href="https://vrchat.com/home/world/wrld_700277a9-5622-4aff-8092-8631aab3a15b/info" target="_blank" rel="noopener noreferrer">
+          <span class="room-visual" aria-hidden="true">
+            <img src="rooms/yuki-room.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async">
+          </span>
+          <div class="room-body">
+            <span class="room-label">Uploaded World 03</span>
+            <h3>Yuki Room</h3>
+            <p>隐藏的一间房。</p>
+            <span class="room-open">Open in VRChat ↗</span>
+            <span class="room-id">wrld_700277a9-5622-4aff-8092-8631aab3a15b</span>
           </div>
         </a>
       </div>
@@ -887,11 +1029,503 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
     </div>
   </section>
 
-  <!-- ============ 07 更多 / More ============ -->
-  <section class="section" id="more" aria-labelledby="moreTitle">
+  <!-- ============ 07 游戏 / Pukey Goddess Shot Trick ============ -->
+  <section class="section" id="game" aria-labelledby="gameTitle">
     <div class="wrap">
       <header class="sec-head reveal">
         <span class="sec-idx">07</span>
+        <h2 id="gameTitle">游戏</h2>
+        <span class="sec-sub">Pukey Goddess Shot Trick</span>
+      </header>
+
+      <div class="game-intro reveal">
+        <p class="lead">《酒鬼女神的酒诡》</p>
+        <p class="note">文本、结局与成就，收在这里。</p>
+      </div>
+
+      <ol class="source-list game-list reveal">
+        <li class="source-item">
+                          <span class="source-idx">S·03</span>
+                          <div class="source-body">
+                            <p class="source-quote" lang="ja">「ニンゲンは二度生まれる。 一度目は存在するために、二度目は生きるために。 なら、一度くらい死んじゃってもいいよね？」</p>
+                            <h3 class="source-title">《酒鬼女神的酒诡（ピューキー ゴッデス ショット トリック）》</h3>
+                            <p class="source-desc">游戏剧情发生在地狱酒吧“万魔殿”，玩家扮演彷徨的灵魂，与恶魔“梵·醺儿”进行一场以烈酒为赌注的俄罗斯轮盘赌形式的豪饮生存战。</p>
+                            <p class="source-desc">玩家需从酒精浓度各异的酒杯中选择并饮用，目标是将对手灌醉以取得胜利；也可以探索以 3D 打造的地狱酒吧场景，揭开隐藏的秘密。</p>
+                            <details class="source-lyrics">
+                              <summary><span>文本节选 / Excerpts</span><span class="plus" aria-hidden="true"></span></summary>
+                              <div class="lyrics-body">
+                                <p lang="ja"><strong>ゲーム開始</strong><br>嬉しい！ダーリン！<br>わたし、ずーっとあなたを待ってた！<br>好き。だぁい好き。愛している。<br>もう帰さない。これからは永遠に一緒だよ？<br>わたしはファム·スール。<br>ダーリンと結ばれる運命にあるお酒の悪魔。<br>ふふ。ここはバーでわたしはお酒の悪魔。<br>つまり、ね——乾杯でもしよう？<br>愛と運命に。<br>あれ？あれあれあれあれ？<br>おかしいおかしいおかしい、おかしいよ？<br>ふつうのニンゲンなら、今ので死んでるはずだよ！?<br>地獄のお酒効かないなんで——ダーリン、<br>快楽と仲良しな、とっても堕落したニンゲン？<br>でも、大丈夫。気持ちよーくイケるまで、<br>わたしが手伝ってあげるから！<br>地獄のお酒に酔って、溺れて、<br>ぜんぶ吐き出して……。<br>——死のう？死んでよ。死んじゃおうよ。<br>そうしたら、永遠にわたしと一緒だよ？<br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>なら、一度くらい死んじゃってもいいよね？</p>
+                                <p lang="ja"><strong>お酒の悪魔</strong><br>ニンゲンは不幸だ。<br>理不尽に始まり、理不尽に苦しみ、理不尽に終わる。<br>それは彼らの現実。<br>現実に抗おうとしても、絶望と忘却の中で腐り、<br>果てには全てを呪い、悪魔に救いを求める。<br>一時の慰みのために、魂を捧げることになろうと思う。<br>——命を選べ？<br>——罪の報酬は死？<br>——悪魔に抵抗せよ？<br>正しさは説かれている。<br>だけど、正しさでは救えない魂がある。<br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>なら、存在しているだけで充分ではないか？<br>正しい生を否定し、地獄へ堕ちようと思う。<br>私は悪魔だ。<br>だけど、私にしか救えない魂がある。<br>そうだよね、ダーリン？</p>
+                                <p lang="ja"><strong>ゲーム終了</strong><br>ダメ。もう、吐き出せるものも、ないみたい。<br>……わたしじゃ、あなたに、勝てない……。<br>もう悪魔のちからじゃ——地獄のお酒じゃ、あなたの魂を死なせることも救いこともできないみたい。<br>ダーリン。あなたの魂は強くなった。<br>現実のつらさに抗えるくらいに。<br>地獄のお酒じゃ、酔って、死ねないくらいに。<br>あなたはもう、わたしなんかいなくても、生きていける。<br>ううん。わたしなんかがいないほうが、あなたは健やかに生きていける。<br>……。<br>あなたの運命はあなたのもの。<br>悪魔は、ニンゲンの自由意志を尊ぶから。<br>パンデモニウム。わたしたちの地獄。<br>物語の結末——わたしたちの運命は、せっかくだからグラスで選ばない？<br><br>（乾杯を続ける）<br><br>どうして？<br><br>（あなたには、わかっている。<br>乾杯を交わしているあいだ、魂はたしかにここにあるのだと。<br>たとえ、ここが地獄で、相手が悪魔であろうとも。<br>あなたは世界に、在るのだ。）<br><br>それじゃあ、カンパイでもしようか？</p>
+                                <p lang="ja"><strong>Happy End - 失乐园/PARADISE LOST</strong><br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>現実がお辛い？生きるのがしんどい？<br>ふふ、なら、二度目なんて、後回しでもいいよね？<br>ダーリン——とりあえず、乾杯！<br>ずーっと、ずーっと一緒にいようね？</p>
+                                <p lang="ja"><strong>Happy End - 为地狱干杯/A TOAST TO HELL</strong><br>あはは。おめでとう、ダーリン。<br>でも、ちょっと楽しみ過ぎちゃったみたい。<br>——地獄のお酒も、ついに品切れ。<br>……わたしたちの地獄は、楽しかった……？<br>地獄を堪能できた？<br>（ダーリン。わたし、あなたと乾杯できることが幸せ。<br>——存在してくれて、ありがとう。）</p>
+                              </div>
+                            </details>
+                            <details class="source-lyrics source-texts">
+                              <summary><span>设定文本 / Texts</span><span class="plus" aria-hidden="true"></span></summary>
+                              <div class="lyrics-body texts-body">
+                                <p class="source-note">游戏内的设定文本，共 17 节。</p>
+                                <article class="text-entry">
+                                  <h4>ダレカのメモ</h4>
+                                  <p>ダレカ。あるいは私か。<br>このメモを見ているパンデモニウムを訪れた魂よ。<br>私のーー私たちの発見を、このメモに残す。<br>だからどうか、オマエが今度こそ、この地獄から解放されることを願う。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>うさぎ</h4>
+                                  <p>黒いうさぎだ。<br>パンデモニウムにいるのだから、悪魔なのかもしれない。<br>だが、あくまでも、うさぎだ。</p>
+                                  <p>「地獄のお酒」が大好物らしい。<br>二度目の生があるのなら、こういう、小さくてかわあいいやつになりたいものだ。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>ファム·スール</h4>
+                                  <p>お酒の悪魔。<br>彼女はパンデモニウムを訪れたニンゲンに「地獄のお酒」を飲ませて、魂を吐かせる。<br>ニンゲンの魂を地獄に縛りつけるために。<br>現実を生きる苦しみから、開放するために。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>ダーリン</h4>
+                                  <p>ファム·スールが探し求めているとくべつな魂。<br>運命で、深く、結びついているという。</p>
+                                  <p>オマエがそうであるなら、哀れに思う。<br>彼女はきっと、オマエをあきらめないだろう。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>扉</h4>
+                                  <p>バーの入口の扉は、内側から鍵がかけられている。<br>「黄金」と「白銀」。<br>ふたつの鍵を手に入れることで、外に出られる。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>パンデモニウム</h4>
+                                  <p>お酒は悪魔。だから、バーであるここは万魔殿だ。<br>酔って、魂ごとすべて吐き出す場所。<br>ここには絶望がない。だが、未来もない。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>絵画</h4>
+                                  <p>パンデモニウムには数多の絵画がある。<br>その大半は、酒にまつわるものだ。</p>
+                                  <p>だが、とある3枚だけは異なる。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>魂</h4>
+                                  <p>このバーに訪れる魂は、現実からの救いを求めている。<br>苦痛、飢餓、貧困、嫉妬、葛藤、退屈。<br>満たされない。お酒でしか紛らわせられない。<br>そういう痛みを抱えている。</p>
+                                  <p>わかるはずだ。オマエも、そのひとりなのだから。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>地獄</h4>
+                                  <p>地獄は頭のなかにある。このパンデモニウムだって。<br>だから、誰も、地獄からは逃れられない。</p>
+                                  <p>地獄は自らの内側に閉じ込めるしかないのだ。<br>だから、その鍵は自らの内側にしか存在しない。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>トイレ</h4>
+                                  <p>奥の扉は、トイレに続いている。<br>急勾配の階段を降りなくてはいけない。<br>戻ってくるときも、もちろんこの階段を登らなければいけない。</p>
+                                  <p>限界値を大きく超えて飲みすぎると、足を踏み外して、死んでしまうかもしれない。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>呪われた魂</h4>
+                                  <p>地獄においてなお、救いようのない魂。</p>
+                                  <p>ちからと引き換えに、魂を蝕まれる。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>鍵</h4>
+                                  <p>扉を開けたいなら、2本。<br>地獄を閉ざしたいなら、3本。</p>
+                                  <p>ファム·スールの話った言葉だが、その意味はわからない。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>ファム·スールの秘密</h4>
+                                  <p>バーカウンターの奥にある部屋には、ファム·スールの秘密が隠されているらしい。</p>
+                                  <p>彼女の限界値を大きく超えて酔わせることができなれば……。<br>オマエがダーリンであれば……。</p>
+                                  <p>あの部屋に入れる機会を見つけられるかもしれない。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>女神の欠片</h4>
+                                  <p>彼女が女神だったころのちから。<br>ファム·スールの奥底に眠る。</p>
+                                  <p>悪魔として彼女のちからを封印する、三本目の鍵。<br>「色欲」のちからでのみ、吐き出せることができる。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>お酒の悪魔</h4>
+                                  <p>ファム·スールを描いた三連作の一枚目。<br>一枚目を知ると二枚目葉凍てついた場所に現れる。</p>
+                                  <p>すべてを知るとファム·スールに○される。</p>
+                                  <h5>絵「お酒の悪魔」</h5>
+                                  <p class="text-bullet">ニンゲンは不幸だ。<br>理不尽に始まり、理不尽に苦しみ、理不尽に終わる。<br>それは彼らの現実。<br>現実に抗おうとしても、絶望と忘却の中で腐り、<br>果てには全てを呪い、悪魔に救いを求める。<br>一時の慰みのために、魂を捧げることになろうと思う。<br>——命を選べ？<br>——罪の報酬は死？<br>——悪魔に抵抗せよ？<br>正しさは説かれている。<br>だけど、正しさでは救えない魂がある。<br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>なら、存在しているだけで充分ではないか？<br>正しい生を否定し、地獄へ堕ちようと思う。<br>私は悪魔だ。<br>だけど、私にしか救えない魂がある。<br>そうだよね、ダーリン？</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>腐敗</h4>
+                                  <p>ファム·スールを描いた三連作の二枚目。<br>二枚目を知ると三枚目は守護者の隣に現れる。</p>
+                                  <p>すべてを知るとファム·スールに○される。</p>
+                                  <h5>絵「腐敗」</h5>
+                                  <p class="text-bullet">ニンゲンは不可解だ。<br>理不尽に生み、理不尽に祈り。<br>それが彼らの信仰。<br>ニンゲンの希望がわたしを産んだ。<br>だが、希望は絶望へと腐乱する。<br>祝福は呪いとなり、<br>私への信仰は禁忌となった。<br>――豊穣、愛、命。<br>崇拝と賛美のちからは腐敗し、揮発した。<br>——酩酊、夢、死。<br>俗欲と誘惑のちからだけが蒸留されだ。<br>差し伸べられだ手に実りをもたらしていた光は、<br>その手を腐乱させていく闇へ堕ちた。<br>かつてわたしを取り囲んでいた歓喜と賞賛は、<br>終わりない狂気と侮蔑へと反転した。<br>豊穣の恵みでニンゲンを栄えさせた○○は消え、<br>酩酊の快楽でニンゲンを堕落させる魔性だけが残った。<br>わたしはもう○○ではない。<br>しがない悪魔にすぎない。</p>
+                                </article>
+                                <article class="text-entry">
+                                  <h4>豊穣の女神</h4>
+                                  <p>ファム·スールを描いた三連作、最後の一枚。<br>古代に崇拝さられていた豊穣を司る女神○○は、後に悪魔「ファム·スール」となる。</p>
+                                  <p>ダーリン。<br>乙女の秘密を知ったんだから○されたって文句はないよね？</p>
+                                  <h5>絵「豊穣の女神」</h5>
+                                  <p class="text-bullet">ニンゲンは美しい。<br>儚く生まれ、懸命に生き、ひたむきに愛する。<br>それが彼らの魂。<br>その美しい魂たちの崇拝が、わたしを産んだ。<br>ならば、わたしはその願いに実りを返そう。<br>祈りには祝福を。<br>信仰には奇跡を。<br>――豊穣、愛、命。<br>崇拝と賛美のちからが、わたしを満たしていく。<br>差し伸べられた手には光を。<br>その手が育むもののすべてに、実りを。<br>わたしは女神。<br>ニンゲンを愛し、育み、栄えさせるために生まれた存在。</p>
+                                </article>
+                              </div>
+                            </details>
+                            <details class="source-lyrics source-endings">
+                              <summary><span>全结局与达成方法 / Endings &amp; Unlock</span><span class="plus" aria-hidden="true"></span></summary>
+                              <div class="lyrics-body endings-body">
+                                <h4 class="ending-group">其他结局</h4>
+                                  <article class="ending">
+                                    <h5 class="ending-name">Bad End - 永劫沉沦 / PERDITION</h5>
+                                    <p class="ending-how">达成方式：在没有剩余生命时输给醺儿（醉酒度超过上限）</p>
+                                  </article>
+                                  <article class="ending">
+                                    <h5 class="ending-name">Bad End - 甜心已死 / DARLING DIED</h5>
+                                    <p class="ending-how">达成方式：醉酒度超过上限10以上且有剩余生命的情况下从厕所返回时概率触发，疑似存在保底机制，不会花完三条命都没达成</p>
+                                    <p class="ending-note">碎碎念：依旧RNG</p>
+                                  </article>
+                                  <article class="ending">
+                                    <h5 class="ending-name">Bad End - 自我亵渎 / SELF POLLUSION</h5>
+                                    <p class="ending-how">达成方式：使用卡牌“冷静”将醉酒度上限降为0</p>
+                                    <p class="ending-note">碎碎念：“最难”的结局之一</p>
+                                  </article>
+                                  <article class="ending">
+                                    <h5 class="ending-name">True End? - 重见繁星 / RIVEDER LE STELLE</h5>
+                                    <p class="ending-how">达成方式：在等级1,2第3轮胜利后与镜子对话获得白银/黄金之钥，随后醺儿会将钥匙吞下，进入等级3，使她吐出钥匙后对话，选择“想开门”</p>
+                                  </article>
+                                  <article class="ending">
+                                    <h5 class="ending-name">Bad End - 心生地狱 / BEHOLD, HELL IS WITHIN YOU</h5>
+                                    <p class="ending-how">达成方式：醺儿吐出钥匙后对话，选择“想封闭地狱”。若持有“女神碎片”，则之后的动画中选择“畏惧现实的痛苦”</p>
+                                  </article>
+                                  <article class="ending">
+                                    <h5 class="ending-name">Bad End - 为你沉醉 / LUSSURIA</h5>
+                                    <p class="ending-how">达成方式：进入醺儿的房间3次（进房方法：使醺儿的醉酒度超过上限10以上）</p>
+                                  </article>
+                                  <article class="ending">
+                                    <h5 class="ending-name">Bad End - 极寒冰狱 / COCYTUS</h5>
+                                    <p class="ending-how">达成方式：与厕所镜子中的“受诅咒之魂”对话三次（每次进入厕所仅可对话一次），其他条件与结局“重见繁星/RIVEDER LE STELLE”相同</p>
+                                    <p class="ending-note">碎碎念：疑似“最难”的结局之一</p>
+                                  </article>
+                                  <article class="ending">
+                                    <h5 class="ending-name">Bad End - 潘多拉魔盒 / PANDORA&#x27;S BOX</h5>
+                                    <p class="ending-how">达成方式：在醺儿的房间中找到第一幅画：酒魔，随后在厕所找到第二幅画：腐败，随后在大厅盔甲旁找到第三幅画：丰饶女神</p>
+                                  </article>
+                                  <article class="ending">
+                                    <h5 class="ending-name">True End - 女神重临 / GODDESS REGAINED</h5>
+                                    <p class="ending-how">达成方式：使用卡牌“呕吐之吻”击败醺儿后获得“女神碎片”，随后在等级4第3轮胜利后选择“封闭地狱”</p>
+                                    <p class="ending-note">碎碎念：真结局，但并非好结局</p>
+                                  </article>
+                                <h4 class="ending-group">Happy End</h4>
+                                  <article class="ending">
+                                    <h5 class="ending-name">失乐园 / PARADISE LOST</h5>
+                                    <p class="ending-how">达成方式：在等级4第3轮胜利后选择“继续干杯”（进入等级4的方法：同时持有“女神碎片”“白银之钥”“黄金之钥”，并与醺儿对话选择“想封闭地狱”，且在之后的动画中选择“吞下现实的痛苦”）</p>
+                                  </article>
+                                  <article class="ending">
+                                    <h5 class="ending-name">为地狱干杯 / A TOAST TO HELL</h5>
+                                    <p class="ending-how">达成方式：解锁地狱的99场对决（需要达成结局“失乐园/PARADISE LOST”）后在第99轮胜利</p>
+                                    <p class="ending-note">碎碎念：结婚！</p>
+                                  </article>
+                              </div>
+                            </details>
+                            <details class="source-lyrics source-achievements">
+                              <summary><span>成就 / Achievements</span><span class="plus" aria-hidden="true"></span></summary>
+                              <div class="lyrics-body achievements-body">
+                                <p class="source-note">共 35 项成就，按类别列出。</p>
+                                <div class="ach-group">
+                                  <h4 class="ach-group-title">杂项成就</h4>
+                                  <div class="ach-grid">
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/First%20Toast.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">初次干杯 <span>First Toast</span></h5>
+                                        <p class="ach-desc">亲爱的，你的第一次被我夺走了哦</p>
+                                        <p class="ach-how">开场动画解锁</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Pukey.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">呕吐 <span>Pukey</span></h5>
+                                        <p class="ach-desc">呕……呕……</p>
+                                        <p class="ach-how">首次战胜醺儿解锁</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Drunken%20Deception.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">酒诡 <span>Drunken Deception</span></h5>
+                                        <p class="ach-desc">你想怎么玩我都陪你哦</p>
+                                        <p class="ach-how">首次使用手牌解锁</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Bunny.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">兔子 <span>Bunny</span></h5>
+                                        <p class="ach-desc">诶~？之前有这个吗？</p>
+                                        <p class="ach-how">与场地中随机刷新的兔子玩偶交互解锁</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Flat%20Broke.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">穷光蛋 <span>Flat Broke</span></h5>
+                                        <p class="ach-desc">虽然很遗憾，但地狱里也是有币能使鬼推磨呢~</p>
+                                        <p class="ach-how">持有金币数降为0时解锁</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/99.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">99</h5>
+                                        <p class="ach-desc">……这个……是不是真的不太妙啊……？</p>
+                                        <p class="ach-how">使醺儿喝下一杯度数为上限（99）的酒解锁</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Engagement%20Shot.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">订婚之杯 <span>Engagement Shot</span></h5>
+                                        <p class="ach-desc">我在此起誓，会永远和亲爱的一起干杯哦。</p>
+                                        <p class="ach-how">首次进入“地狱的99场对决”解锁</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/One-Night%20Stand.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">共度一夜 <span>One-Night Stand</span></h5>
+                                        <p class="ach-desc">做了个好梦吗？</p>
+                                        <p class="ach-how">使醺儿“超醉”（醉酒度超过上限10以上）后，进入吧台内侧房间解锁</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/DELIRIUM.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">谵妄 <span>DELIRIUM</span></h5>
+                                        <p class="ach-desc">来吧，从这里开始才是真正的地狱哦？</p>
+                                        <p class="ach-how">持有三把钥匙，选择“想封闭地狱”，进入等级4解锁</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Bad%20Buzz.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">烂醉 <span>Bad Buzz</span></h5>
+                                        <p class="ach-desc">难受吗？痛苦吗？死掉就能解脱了呀。</p>
+                                        <p class="ach-how">触发“梵诡·宿醉”解锁</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Pukey%20Kiss.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">呕吐之吻 <span>Pukey Kiss</span></h5>
+                                        <p class="ach-desc">等……等一下……接吻……？！</p>
+                                        <p class="ach-how">使用卡牌“呕吐之吻”解锁</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/COCYTUS.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">极寒冰狱 <span>COCYTUS</span></h5>
+                                        <p class="ach-desc">把一切全部吐出来</p>
+                                        <p class="ach-how">有剩余生命的情况下首次进入厕所解锁</p>
+                                      </div>
+                                    </article>
+                                  </div>
+                                </div>
+                                <div class="ach-group">
+                                  <h4 class="ach-group-title">酒相关成就</h4>
+                                  <p class="ach-group-note">解锁方式均为喝下对应酒</p>
+                                  <div class="ach-grid">
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Lucifabsinthe.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">路西法苦艾酒 <span>Lucifabsinthe</span></h5>
+                                        <p class="ach-desc">天堂也好，地狱也罢，全凭亲爱的心意哦。</p>
+                                        <p class="ach-how">与“傲慢之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“天堂地狱”</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Leviavit.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">利维坦阿夸维特 <span>Leviavit</span></h5>
+                                        <p class="ach-desc">把一切全都吐出来，痛快一下吧？</p>
+                                        <p class="ach-how">与“嫉妒之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“重置一饮”</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Satavodka.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">撒旦伏特加 <span>Satavodka</span></h5>
+                                        <p class="ach-desc">亲爱的，把你的烦躁全部发泄在我身上就好哦。</p>
+                                        <p class="ach-how">与“暴怒之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“碎杯破局”</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Belphemead.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">贝尔芬格蜂蜜酒 <span>Belphemead</span></h5>
+                                        <p class="ach-desc">全~部交给我就好~</p>
+                                        <p class="ach-how">与“怠惰之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“错乱之钟”</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Mammotreau.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">玛门君度 <span>Mammotreau</span></h5>
+                                        <p class="ach-desc">开始想做点更刺激的事了吧？</p>
+                                        <p class="ach-how">与“贪婪之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“恶魔的祝福”</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Beelzebourbon.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">别西卜波本 <span>Beelzebourbon</span></h5>
+                                        <p class="ach-desc">一般做法已经没法满足你的身体了呢。</p>
+                                        <p class="ach-how">与“暴食之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“兴奋剂”</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Asmoretto.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">阿斯莫德杏仁酒 <span>Asmoretto</span></h5>
+                                        <p class="ach-desc">爱会宽恕一切罪孽哦。</p>
+                                        <p class="ach-how">与“色欲之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“呕吐之吻”</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Hellspirytus.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">地狱生命之水 <span>Hellspirytus</span></h5>
+                                        <p class="ach-desc">嘻嘻……因为我想快点让你升天嘛……</p>
+                                        <p class="ach-how">使用卡牌“天堂地狱”、触发“梵诡·地狱生命之水”“梵诡·殊死一搏”“梵诡·末日决战”等情况下可以见到该酒</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Water.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">水 <span>Water</span></h5>
+                                        <p class="ach-desc">什么都没写……！亲爱的，这个没中哦！</p>
+                                        <p class="ach-how">使用卡牌“天堂地狱”、触发“梵诡·酒后水”“梵诡·末日决战”等情况下可以见到该“酒”</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Astaquila.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">阿斯塔龙舌兰 <span>Astaquila</span></h5>
+                                        <p class="ach-desc">你可要好好负起把我灌醉的责任哦。</p>
+                                        <p class="ach-how">触发“梵诡·阿斯塔龙舌兰”可以见到该酒</p>
+                                        <p class="ach-note">额外知识：“阿斯塔”对应所罗门七十二柱魔神之一“阿斯塔禄/阿斯塔罗斯（Astaroth）”，是梵·醺儿的恶魔真名，也是其原型</p>
+                                      </div>
+                                    </article>
+                                  </div>
+                                </div>
+                                <div class="ach-group">
+                                  <h4 class="ach-group-title">钥匙相关成就</h4>
+                                  <div class="ach-grid">
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Silver%20Key.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">白银之钥 <span>Silver Key</span></h5>
+                                        <p class="ach-desc">罪恶之钥。开启和关闭地狱之物。</p>
+                                        <p class="ach-how">获得“白银之钥”解锁（第一次与酒吧内的镜子互动）</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Golden%20Key.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">黄金之钥 <span>Golden Key</span></h5>
+                                        <p class="ach-desc">赦免之钥。开启和关闭地狱之物。</p>
+                                        <p class="ach-how">获得“黄金之钥”解锁（第二次与酒吧内的镜子互动）</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/Goddess%20Fragment.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">女神碎片 <span>Goddess Fragment</span></h5>
+                                        <p class="ach-desc">母性存在之钥。封印恶魔、解放女神之物。</p>
+                                        <p class="ach-how">获得“女神碎片”解锁（使用卡牌“呕吐之吻”击败醺儿）</p>
+                                      </div>
+                                    </article>
+                                  </div>
+                                </div>
+                                <div class="ach-group">
+                                  <h4 class="ach-group-title">结局相关成就</h4>
+                                  <p class="ach-group-note">达成对应结局即可获得</p>
+                                  <div class="ach-grid">
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/PERDITION.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">永劫沉沦 <span>PERDITION</span></h5>
+                                        <p class="ach-desc">这样就能永远在一起了吧？</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/DARLING%20DIED.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">甜心已死 <span>DARLING DIED</span></h5>
+                                        <p class="ach-desc">……是、是我让你喝太多了……吗？</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/SELF%20POLLUSION.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">自我亵渎 <span>SELF POLLUSION</span></h5>
+                                        <p class="ach-desc">自己一个人先升天，未免有点太逊了吧？</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/RIVEDER%20LE%20STELLE.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">重见繁星 <span>RIVEDER LE STELLE</span></h5>
+                                        <p class="ach-desc">地狱，可一直在等着你呢。</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/BEHOLD%2C%20HELL%20IS%20WITHIN%20YOU.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">心生地狱 <span>BEHOLD, HELL IS WITHIN YOU</span></h5>
+                                        <p class="ach-desc">是你需要地狱哦。</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/LUSSURIA.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">为你沉醉 <span>LUSSURIA</span></h5>
+                                        <p class="ach-desc">你对我太沉醉了吧？</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/I%27m%20In.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">进来了~ <span>I&#x27;m In</span></h5>
+                                        <p class="ach-desc">我会用我的爱，好~好帮你消毒的~</p>
+                                        <p class="ach-how">达成结局“极寒冰狱/COCYTUS”解锁</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/PANDORA%27S%20BOX.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">潘多拉魔盒 <span>PANDORA&#x27;S BOX</span></h5>
+                                        <p class="ach-desc">死掉，然后把这一切都忘掉吧。</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/GODDESS%20REGAINED.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">女神重临 <span>GODDESS REGAINED</span></h5>
+                                        <p class="ach-desc">拜拜。</p>
+                                      </div>
+                                    </article>
+                                    <article class="achievement">
+                                      <img class="ach-icon" src="achievements/PARADISE%20LOST.png" alt="" width="256" height="256" loading="lazy" decoding="async">
+                                      <div class="ach-copy">
+                                        <h5 class="ach-name">失乐园 <span>PARADISE LOST</span></h5>
+                                        <p class="ach-desc">要一~直，一直~~在一起哦。</p>
+                                      </div>
+                                    </article>
+                                  </div>
+                                </div>
+                              </div>
+                            </details>
+                            <dl class="source-meta">
+                              <div><dt>开发者</dt><dd>Alliance Arts, WHO YOU</dd></div>
+                              <div><dt>发行商</dt><dd>Alliance Arts</dd></div>
+                            </dl>
+                          </div>
+                        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 08 更多 / More ============ -->
+  <section class="section" id="more" aria-labelledby="moreTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-idx">08</span>
         <h2 id="moreTitle">更多</h2>
         <span class="sec-sub">More / Sources</span>
       </header>
@@ -902,11 +1536,11 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
             <span class="more-kicker">References / 引用</span>
             <span class="more-title">引用来源</span>
           </span>
-          <span class="more-meta">3 References / 默认关闭 <span class="plus" aria-hidden="true"></span></span>
+          <span class="more-meta">2 References / 默认关闭 <span class="plus" aria-hidden="true"></span></span>
         </summary>
         <div class="more-body">
           <div class="more-content">
-              <p class="source-note">以下为简介中三句引用的出处、歌词 / 台词 / 文本、结局与制作信息，默认折叠。</p>
+              <p class="source-note">以下为简介中前两句引用，默认折叠。</p>
               <ol class="source-list">
                 <li class="source-item">
                   <span class="source-idx">S·01</span>
@@ -942,81 +1576,9 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
                     </dl>
                   </div>
                 </li>
-                <li class="source-item">
-                  <span class="source-idx">S·03</span>
-                  <div class="source-body">
-                    <p class="source-quote" lang="ja">「ニンゲンは二度生まれる。 一度目は存在するために、二度目は生きるために。 なら、一度くらい死んじゃってもいいよね？」</p>
-                    <h3 class="source-title">《酒鬼女神的酒诡（ピューキー ゴッデス ショット トリック）》</h3>
-                    <p class="source-desc">游戏剧情发生在地狱酒吧“万魔殿”，玩家扮演彷徨的灵魂，与恶魔“梵·醺儿”进行一场以烈酒为赌注的俄罗斯轮盘赌形式的豪饮生存战。</p>
-                    <p class="source-desc">玩家需从酒精浓度各异的酒杯中选择并饮用，目标是将对手灌醉以取得胜利；也可以探索以 3D 打造的地狱酒吧场景，揭开隐藏的秘密。</p>
-                    <details class="source-lyrics">
-                      <summary><span>文本节选 / Excerpts</span><span class="plus" aria-hidden="true"></span></summary>
-                      <div class="lyrics-body">
-                        <p lang="ja"><strong>ゲーム開始</strong><br>嬉しい！ダーリン！<br>わたし、ずーっとあなたを待ってた！<br>好き。だぁい好き。愛している。<br>もう帰さない。これからは永遠に一緒だよ？<br>わたしはファム·スール。<br>ダーリンと結ばれる運命にあるお酒の悪魔。<br>ふふ。ここはバーでわたしはお酒の悪魔。<br>つまり、ね——乾杯でもしよう？<br>愛と運命に。<br>あれ？あれあれあれあれ？<br>おかしいおかしいおかしい、おかしいよ？<br>ふつうのニンゲンなら、今ので死んでるはずだよ！?<br>地獄のお酒効かないなんで——ダーリン、<br>快楽と仲良しな、とっても堕落したニンゲン？<br>でも、大丈夫。気持ちよーくイケるまで、<br>わたしが手伝ってあげるから！<br>地獄のお酒に酔って、溺れて、<br>ぜんぶ吐き出して……。<br>——死のう？死んでよ。死んじゃおうよ。<br>そうしたら、永遠にわたしと一緒だよ？<br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>なら、一度くらい死んじゃってもいいよね？</p>
-                        <p lang="ja"><strong>お酒の悪魔</strong><br>ニンゲンは不幸だ。<br>理不尽に始まり、理不尽に苦しみ、理不尽に終わる。<br>それは彼らの現実。<br>現実に抗おうとしても、絶望と忘却の中で腐り、<br>果てには全てを呪い、悪魔に救いを求める。<br>一時の慰みのために、魂を捧げることになろうと思う。<br>——命を選べ？<br>——罪の報酬は死？<br>——悪魔に抵抗せよ？<br>正しさは説かれている。<br>だけど、正しさでは救えない魂がある。<br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>なら、存在しているだけで充分ではないか？<br>正しい生を否定し、地獄へ堕ちようと思う。<br>私は悪魔だ。<br>だけど、私にしか救えない魂がある。<br>そうだよね、ダーリン？</p>
-                        <p lang="ja"><strong>ゲーム終了</strong><br>ダメ。もう、吐き出せるものも、ないみたい。<br>……わたしじゃ、あなたに、勝てない……。<br>もう悪魔のちからじゃ——地獄のお酒じゃ、あなたの魂を死なせることも救いこともできないみたい。<br>ダーリン。あなたの魂は強くなった。<br>現実のつらさに抗えるくらいに。<br>地獄のお酒じゃ、酔って、死ねないくらいに。<br>あなたはもう、わたしなんかいなくても、生きていける。<br>ううん。わたしなんかがいないほうが、あなたは健やかに生きていける。<br>……。<br>あなたの運命はあなたのもの。<br>悪魔は、ニンゲンの自由意志を尊ぶから。<br>パンデモニウム。わたしたちの地獄。<br>物語の結末——わたしたちの運命は、せっかくだからグラスで選ばない？<br><br>（乾杯を続ける）<br><br>どうして？<br><br>（あなたには、わかっている。<br>乾杯を交わしているあいだ、魂はたしかにここにあるのだと。<br>たとえ、ここが地獄で、相手が悪魔であろうとも。<br>あなたは世界に、在るのだ。）<br><br>それじゃあ、カンパイでもしようか？</p>
-                        <p lang="ja"><strong>Happy End - 失乐园/PARADISE LOST</strong><br>ニンゲンは二度生まれる。<br>一度目は存在するために、二度目は生きるために。<br>現実がお辛い？生きるのがしんどい？<br>ふふ、なら、二度目なんて、後回しでもいいよね？<br>ダーリン——とりあえず、乾杯！<br>ずーっと、ずーっと一緒にいようね？</p>
-                        <p lang="ja"><strong>Happy End - 为地狱干杯/A TOAST TO HELL</strong><br>あはは。おめでとう、ダーリン。<br>でも、ちょっと楽しみ過ぎちゃったみたい。<br>——地獄のお酒も、ついに品切れ。<br>……わたしたちの地獄は、楽しかった……？<br>地獄を堪能できた？<br>（ダーリン。わたし、あなたと乾杯できることが幸せ。<br>——存在してくれて、ありがとう。）</p>
-                      </div>
-                    </details>
-                    <details class="source-lyrics source-endings">
-                      <summary><span>全结局与达成方法 / Endings &amp; Unlock</span><span class="plus" aria-hidden="true"></span></summary>
-                      <div class="lyrics-body endings-body">
-                        <h4 class="ending-group">Happy End</h4>
-                        <article class="ending">
-                          <h5 class="ending-name">失乐园 / PARADISE LOST</h5>
-                          <p class="ending-how">达成方式：在等级4第3轮胜利后选择“继续干杯”（进入等级4的方法：同时持有“女神碎片”“白银之钥”“黄金之钥”，并与醺儿对话选择“想封闭地狱”，且在之后的动画中选择“吞下现实的痛苦”）</p>
-                        </article>
-                        <article class="ending">
-                          <h5 class="ending-name">为地狱干杯 / A TOAST TO HELL</h5>
-                          <p class="ending-how">达成方式：解锁地狱的99场对决（需要达成结局“失乐园/PARADISE LOST”）后在第99轮胜利</p>
-                        </article>
-                        <h4 class="ending-group">其他结局</h4>
-                        <article class="ending">
-                          <h5 class="ending-name">Bad End - 永劫沉沦 / PERDITION</h5>
-                          <p class="ending-how">达成方式：在没有剩余生命时输给醺儿（醉酒度超过上限）</p>
-                        </article>
-                        <article class="ending">
-                          <h5 class="ending-name">Bad End - 甜心已死 / DARLING DEAD</h5>
-                          <p class="ending-how">达成方式：醉酒度超过上限10以上且有剩余生命的情况下从厕所返回时概率触发</p>
-                        </article>
-                        <article class="ending">
-                          <h5 class="ending-name">Bad End - 自我亵渎 / SELF POLLUSION</h5>
-                          <p class="ending-how">达成方式：使用卡牌“冷静”将醉酒度上限降为0</p>
-                        </article>
-                        <article class="ending">
-                          <h5 class="ending-name">True End? - 重见繁星 / RIVEDER LE STELLE</h5>
-                          <p class="ending-how">达成方式：在等级1,2第3轮胜利后与镜子对话获得白银/黄金之钥，随后醺儿会将钥匙吞下，进入等级3，使她吐出钥匙后对话，选择“想开门”</p>
-                        </article>
-                        <article class="ending">
-                          <h5 class="ending-name">Bad End - 心生地狱 / BEHOLD, HELL IS WITHIN YOU</h5>
-                          <p class="ending-how">达成方式：醺儿吐出钥匙后对话，选择“想封闭地狱”。若持有“女神碎片”，则之后的动画中选择“畏惧现实的痛苦”</p>
-                        </article>
-                        <article class="ending">
-                          <h5 class="ending-name">Bad End - 为你沉醉 / LUSSURIA</h5>
-                          <p class="ending-how">达成方式：进入醺儿的房间3次（进房方法：使醺儿的醉酒度超过上限10以上）</p>
-                        </article>
-                        <article class="ending">
-                          <h5 class="ending-name">Bad End - 极寒冰狱 / COCYTUS</h5>
-                          <p class="ending-how">达成方式：与厕所镜子中的“受诅咒之魂”对话三次（每次进入厕所仅可对话一次），其他条件与结局“重见繁星/RIVEDER LE STELLE”相同</p>
-                        </article>
-                        <article class="ending">
-                          <h5 class="ending-name">Bad End - 潘多拉魔盒 / PANDORA'S BOX</h5>
-                          <p class="ending-how">达成方式：在醺儿的房间中找到第一幅画：酒魔，随后在厕所找到第二幅画：腐败，随后在大厅盔甲旁找到第三幅画：丰饶女神</p>
-                        </article>
-                        <article class="ending">
-                          <h5 class="ending-name">True End - 女神重临 / GODDESS REGAINED</h5>
-                          <p class="ending-how">达成方式：使用卡牌“呕吐之吻”击败醺儿后获得“女神碎片”，随后在等级4第3轮胜利后选择“封闭地狱”</p>
-                        </article>
-                      </div>
-                    </details>
-                    <dl class="source-meta">
-                      <div><dt>开发者</dt><dd>Alliance Arts, WHO YOU</dd></div>
-                      <div><dt>发行商</dt><dd>Alliance Arts</dd></div>
-                    </dl>
-                  </div>
-                </li>
+
               </ol>
+              <p class="source-note">第三句《酒鬼女神的酒诡》的完整引用与档案见 <a href="#game">07 游戏 →</a>。</p>
             </div>
         </div>
       </details>
@@ -1052,6 +1614,113 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+  /* ---------- 0. Intro：雪幕开场 ---------- */
+  const intro = document.getElementById('intro');
+  if (intro) {
+    if (reduceMotion) {
+      intro.remove();
+    } else {
+      const introSkip = document.getElementById('introSkip');
+      const introBackground = Array.from(document.querySelectorAll('body > :not(#intro):not(script)'));
+      let introClosed = false;
+      let introTimer = 0;
+      let introFrame = 0;
+      let introResize = null;
+
+      const onIntroKey = (event) => {
+        if (event.key === 'Escape') closeIntro();
+      };
+
+      const closeIntro = () => {
+        if (introClosed) return;
+        introClosed = true;
+        window.clearTimeout(introTimer);
+        document.body.classList.remove('intro-open');
+        intro.classList.add('is-leaving');
+        document.removeEventListener('keydown', onIntroKey);
+        if (introFrame) {
+          window.cancelAnimationFrame(introFrame);
+          introFrame = 0;
+        }
+        if (introResize) {
+          window.removeEventListener('resize', introResize);
+          introResize = null;
+        }
+        window.setTimeout(() => {
+          introBackground.forEach((el) => { el.inert = false; });
+          intro.remove();
+        }, 700);
+      };
+
+      document.body.classList.add('intro-open');
+      introBackground.forEach((el) => { el.inert = true; });
+      intro.addEventListener('click', closeIntro);
+      document.addEventListener('keydown', onIntroKey);
+      if (introSkip) {
+        introSkip.addEventListener('click', (event) => {
+          event.stopPropagation();
+          closeIntro();
+        });
+        introSkip.focus({ preventScroll: true });
+      }
+      introTimer = window.setTimeout(closeIntro, 1900);
+
+      const introSnow = document.getElementById('introSnow');
+      if (introSnow && introSnow.getContext) {
+        const introCtx = introSnow.getContext('2d');
+        let sw = 0;
+        let sh = 0;
+        let flakes = [];
+
+        const resizeIntroSnow = () => {
+          sw = window.innerWidth;
+          sh = window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          introSnow.width = Math.round(sw * dpr);
+          introSnow.height = Math.round(sh * dpr);
+          introCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const count = Math.min(170, Math.max(80, Math.round((sw * sh) / 12000)));
+          flakes = Array.from({ length: count }, () => ({
+            x: Math.random() * sw,
+            y: Math.random() * sh,
+            r: Math.random() * 1.9 + 0.4,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.8 + 0.25,
+            driftX: (Math.random() - 0.5) * 0.26,
+            driftY: Math.random() * 0.9 + 0.22,
+            tone: Math.random() < 0.14 ? 'warm' : (Math.random() < 0.7 ? 'snow' : 'blue')
+          }));
+        };
+
+        const drawIntroSnow = (t) => {
+          introCtx.clearRect(0, 0, sw, sh);
+          for (const flake of flakes) {
+            const alpha = 0.24 + 0.56 * (0.5 + 0.5 * Math.sin(t * 0.001 * flake.speed + flake.phase));
+            introCtx.beginPath();
+            introCtx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+            introCtx.fillStyle = flake.tone === 'warm'
+              ? 'rgba(230,199,154,' + (alpha * 0.58).toFixed(3) + ')'
+              : flake.tone === 'blue'
+                ? 'rgba(169,199,232,' + (alpha * 0.82).toFixed(3) + ')'
+                : 'rgba(238,244,251,' + alpha.toFixed(3) + ')';
+            introCtx.fill();
+            flake.x += flake.driftX + Math.sin(t * 0.0007 * flake.speed + flake.phase) * 0.07;
+            flake.y += flake.driftY;
+            if (flake.y > sh + 4) { flake.y = -4; flake.x = Math.random() * sw; }
+            if (flake.x < -4) flake.x = sw + 4;
+            if (flake.x > sw + 4) flake.x = -4;
+          }
+          introFrame = window.requestAnimationFrame(drawIntroSnow);
+        };
+
+        introResize = resizeIntroSnow;
+        window.addEventListener('resize', introResize);
+        resizeIntroSnow();
+        introFrame = window.requestAnimationFrame(drawIntroSnow);
+      }
+    }
+  }
 
   /* ---------- 1. 雪：缓慢飘落的雪粒与少量暖尘 ---------- */
   const canvas = document.getElementById('dust');
