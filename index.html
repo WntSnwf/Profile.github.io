@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06080d">
 <title>真白 冬雪 · 雪落空山</title>
-<meta name="description" content="真白 冬雪 / Mashiro Fuyuyuki。ISFP &amp; INFP。「众生熙攘，独我伶俜」。VRChat worlds, BOOTH shop, quote references, and late-night notes.">
+<meta name="description" content="真白 冬雪 / Mashiro Fuyuyuki。ISFP &amp; INFP。「众生熙攘，独我伶俜」。VRChat worlds, interests, BOOTH shop, quote references, and game archive.">
 <meta property="og:title" content="真白 冬雪 · 雪落空山">
 <meta property="og:description" content="「打我脸上面的阳光着实刺眼 可却怎么都照不到我心里面」">
 <meta property="og:type" content="profile">
@@ -96,13 +96,17 @@ button{font:inherit;color:inherit}
 .nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:linear-gradient(90deg,var(--amber),transparent);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
 .nav a:hover,.nav a[aria-current="true"]{color:var(--amber-bright)}
 .nav a:hover::after,.nav a[aria-current="true"]::after{transform:scaleX(1)}
+.lang-switch{display:inline-flex;align-items:center;gap:1px;padding:2px;border:1px solid var(--line);background:rgba(11,17,25,.35);flex:none}
+.lang-switch button{border:1px solid transparent;background:transparent;padding:4px 7px;font-family:var(--mono);font-size:8px;line-height:1.4;letter-spacing:.04em;color:var(--ink-mute);cursor:pointer;transition:color .2s ease,background .2s ease,border-color .2s ease}
+.lang-switch button:hover{color:var(--ink)}
+.lang-switch button[aria-pressed="true"]{color:var(--amber-bright);background:rgba(230,199,154,.12);border-color:rgba(230,199,154,.2)}
 .status-chip{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid var(--line-strong);border-radius:999px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--ink-soft);white-space:nowrap;transition:border-color .3s ease,color .3s ease,background .3s ease}
 .status-chip:hover{border-color:var(--amber);color:var(--amber-bright);background:rgba(230,199,154,.05)}
 .status-chip b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:11px;letter-spacing:.04em;color:var(--amber-bright)}
 .status-chip .sep{color:var(--ink-mute)}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 rgba(230,199,154,.45);animation:pulse 2.8s ease-out infinite;flex:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(230,199,154,.42)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.menu-btn{display:none;position:relative;width:42px;height:42px;border:1px solid var(--line-strong);border-radius:50%;background:transparent;cursor:pointer}
+.menu-btn{display:none;position:relative;width:42px;height:42px;flex:none;border:1px solid var(--line-strong);border-radius:50%;background:transparent;cursor:pointer}
 .menu-btn span{position:absolute;left:12px;width:16px;height:1px;background:var(--ink);transition:transform .3s ease,opacity .3s ease}
 .menu-btn span:nth-child(1){transform:translateY(-4px)}
 .menu-btn span:nth-child(3){transform:translateY(4px)}
@@ -216,7 +220,19 @@ main{position:relative;z-index:2}
 .games-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
 .games-list li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:.95rem;letter-spacing:.04em;color:var(--ink-soft)}
 .games-list li i{font-family:var(--mono);font-style:normal;font-size:7px;letter-spacing:.1em;color:var(--ink-mute);white-space:nowrap}
-.games-also{margin:0;font-family:var(--mono);font-size:8px;letter-spacing:.08em;line-height:1.9;color:var(--ink-mute)}
+.interests-panel{margin-top:4px;border:1px solid var(--line);background:rgba(8,12,19,.32)}
+.interests-panel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;line-height:1.6;color:var(--ink-soft)}
+.interests-panel>summary::-webkit-details-marker{display:none}
+.interests-panel>summary:focus-visible{outline:1px solid var(--amber);outline-offset:4px}
+.interests-body{padding:0 16px 20px;border-top:1px solid var(--line);display:grid;gap:22px}
+.interest-group h3{margin:18px 0 4px;font-family:var(--mono);font-size:8px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--amber)}
+.interest-entry{padding:13px 0 14px;border-bottom:1px solid var(--line)}
+.interest-entry:last-child{border-bottom:0}
+.interest-entry h4{margin:0 0 6px;font-family:var(--serif);font-weight:400;font-size:clamp(1rem,1.4vw,1.15rem);letter-spacing:.04em;color:var(--ink)}
+.interest-entry p{margin:5px 0;font-size:.86rem;line-height:1.85;color:var(--ink-soft)}
+.interest-quote{margin:9px 0 0;padding-left:13px;border-left:1px solid rgba(230,199,154,.32);font-family:var(--serif);font-size:.86rem;line-height:1.8;color:var(--ink-mute)}
+.interest-tags{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.interest-tags li{padding:4px 10px;border:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.05em;color:var(--ink-soft)}
 
 /* 4.2 状态 */
 .states-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
@@ -246,20 +262,7 @@ main{position:relative;z-index:2}
 .state-value{display:flex;align-items:center;gap:6px;margin-top:11px;font-family:var(--mono);font-size:8px;letter-spacing:.06em;line-height:1.6;color:var(--ink-soft)}
 .state-value i{width:4px;height:4px;border-radius:50%;background:var(--tint);box-shadow:0 0 8px var(--tint);flex:none}
 
-/* 4.3 夜谈 */
-.notes-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
-.notes-intro .note{text-align:right;flex:none}
-.log{border-top:1px solid var(--line)}
-.log-row{display:grid;grid-template-columns:74px 1fr;gap:clamp(16px,3vw,30px);padding:clamp(24px,3.6vw,38px) 0;border-bottom:1px solid var(--line)}
-.log-time{padding-top:9px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--amber)}
-.log-quote{margin:0;font-family:var(--serif);font-weight:300;font-size:clamp(1.3rem,2.4vw,2.15rem);line-height:1.75;letter-spacing:.04em;color:var(--ink);text-wrap:balance}
-.log-fr{margin:0;font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(1.6rem,3vw,2.9rem);line-height:1.5;letter-spacing:.01em;color:var(--amber-bright);text-wrap:balance}
-.log-fr-cn{margin:8px 0 0;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-mute)}
-.log-small{font-size:clamp(1.05rem,1.7vw,1.35rem);color:var(--ink-soft);line-height:1.8}
-.log-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding-bottom:2px;border-bottom:1px solid rgba(230,199,154,.35);font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--amber);transition:color .25s ease,border-color .25s ease}
-.log-link:hover{color:var(--amber-bright);border-color:var(--amber-bright)}
-
-/* 4.4 房间 */
+/* 4.3 房间 */
 .rooms-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
 .rooms-intro .note{max-width:36ch;text-align:right;flex:none}
 .game-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
@@ -354,6 +357,9 @@ details[open] > summary .plus::after{transform:translate(-50%,-50%) rotate(90deg
 .ach-copy{min-width:0}
 .ach-name{margin:0;font-family:var(--serif);font-size:.92rem;font-weight:400;letter-spacing:.03em;line-height:1.6;color:var(--ink)}
 .ach-name span{margin-left:5px;font-family:var(--mono);font-size:7px;letter-spacing:.04em;color:var(--ink-mute)}
+.mt-badge{display:none;margin-left:6px;padding:1px 5px;border:1px solid rgba(230,199,154,.35);font-family:var(--mono);font-size:7px;line-height:1.7;letter-spacing:.08em;color:var(--amber);vertical-align:1px;white-space:nowrap}
+html[lang="ja"] .mt-badge,html[lang="en"] .mt-badge{display:inline-block}
+html[lang="en"] .ach-name span{display:none}
 .ach-desc{margin:4px 0 0;font-family:var(--serif);font-size:.8rem;line-height:1.8;color:var(--ink-soft)}
 .ach-how{margin:4px 0 0;font-family:var(--mono);font-size:7px;line-height:1.8;color:var(--ink-mute)}
 .ach-note{margin:4px 0 0;font-family:var(--mono);font-size:7px;line-height:1.8;color:var(--ink-mute)}
@@ -481,10 +487,8 @@ body.intro-open{overflow:hidden}
   .sec-head{align-items:flex-start}
   .sec-sub{margin-left:0;width:100%;text-align:left;padding-bottom:0;margin-top:-2px}
   .sec-idx{padding-bottom:2px}
-  .states-intro,.notes-intro,.rooms-intro,.groups-intro,.game-intro{flex-direction:column;align-items:flex-start;gap:8px}
-  .states-intro .note,.notes-intro .note,.rooms-intro .note,.groups-intro .note,.game-intro .note{text-align:left;max-width:100%}
-  .log-row{grid-template-columns:1fr;gap:8px;padding:26px 0}
-  .log-time{padding-top:0}
+  .states-intro,.rooms-intro,.groups-intro,.game-intro{flex-direction:column;align-items:flex-start;gap:8px}
+  .states-intro .note,.rooms-intro .note,.groups-intro .note,.game-intro .note{text-align:left;max-width:100%}
   .room-grid,.link-grid{grid-template-columns:1fr}
   .group-list{grid-template-columns:1fr;column-gap:0}
   .portrait-note{text-align:left}
@@ -501,6 +505,7 @@ body.intro-open{overflow:hidden}
 }
 @media (max-width:560px){
   :root{--gutter:20px}
+  .site-head{gap:12px}
   .hero-actions .btn{flex:1 1 auto;justify-content:center}
   .states-grid{grid-template-columns:1fr}
   .state-card{display:grid;grid-template-columns:116px 1fr;align-items:stretch}
@@ -509,6 +514,9 @@ body.intro-open{overflow:hidden}
   .state-now{top:9px;right:9px}
   .state-swap img{width:20px;height:20px}
   .portrait{width:min(82vw,320px)}
+}
+@media (max-width:380px){
+  .brand-sub{display:none}
 }
 </style>
 <noscript><style>.intro{display:none!important}</style></noscript>
@@ -569,13 +577,17 @@ body.intro-open{overflow:hidden}
   <nav class="nav" aria-label="主导航">
     <a href="#identity">档案</a>
     <a href="#states">状态</a>
-    <a href="#notes">夜谈</a>
     <a href="#rooms">房间</a>
     <a href="#groups">团体</a>
     <a href="#links">链接</a>
     <a href="#game">游戏</a>
     <a href="#more">更多</a>
   </nav>
+  <div class="lang-switch" role="group" aria-label="语言" data-i18n-aria-label="语言">
+    <button type="button" data-lang="zh" aria-pressed="true" aria-label="中文">中</button>
+    <button type="button" data-lang="ja" aria-pressed="false" aria-label="日本語">日</button>
+    <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+  </div>
   <a class="status-chip" href="#states" aria-label="查看当前状态">
     <span class="dot" aria-hidden="true"></span>
     <span>Online</span>
@@ -592,7 +604,6 @@ body.intro-open{overflow:hidden}
   <ul>
     <li><a href="#identity">档案<i>PROFILE</i></a></li>
     <li><a href="#states">状态<i>STATES</i></a></li>
-    <li><a href="#notes">夜谈<i>AFTER HOURS</i></a></li>
     <li><a href="#rooms">房间<i>ROOMS</i></a></li>
     <li><a href="#groups">团体<i>GROUPS</i></a></li>
     <li><a href="#links">链接<i>LINKS</i></a></li>
@@ -630,7 +641,7 @@ body.intro-open{overflow:hidden}
         <p class="hero-sub">我想做回刚玩 VRC 的自己。</p>
 
         <div class="hero-actions">
-          <a class="btn primary" href="#notes">进入夜谈 <span aria-hidden="true">↓</span></a>
+          <a class="btn primary" href="#identity">进入档案 <span aria-hidden="true">↓</span></a>
           <a class="btn" href="#rooms">三个房间</a>
           <a class="btn" href="https://wntsnwf.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH 小店 ↗</a>
         </div>
@@ -699,26 +710,93 @@ body.intro-open{overflow:hidden}
             <div class="row"><dt>类型</dt><dd>ISFP &amp; INFP</dd></div>
             <div class="row"><dt>状态</dt><dd>Online · Restarting...</dd></div>
             <div class="row"><dt>现在</dt><dd class="accent" id="fileNow" lang="ja">青いネメシス · Normal</dd></div>
-            <div class="row"><dt>地图</dt><dd><a href="#rooms">两个 ↓</a></dd></div>
+            <div class="row"><dt>地图</dt><dd><a href="#rooms">三个 ↓</a></dd></div>
             <div class="row"><dt>小店</dt><dd><a href="https://wntsnwf.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH ↗</a></dd></div>
             <div class="row"><dt>语言</dt><dd>中文 / 日本語 / English</dd></div>
           </dl>
         </aside>
       </div>
 
-      <!-- 游戏清单：来自 games.txt；MMD / Fish! / Ecliptica 来自 player.txt -->
+      <!-- 游戏与兴趣：以 interests.md 为准 -->
       <div class="games-strip reveal" style="--d:200ms">
-        <div class="games-head"><span class="chip-label">Games / 近期</span></div>
+        <div class="games-head"><span class="chip-label">INTERESTS</span></div>
         <ul class="games-list">
-          <li><span>原神</span><i>半退坑</i></li>
+          <li><span>Alice in Cradle</span><i>R18</i></li>
           <li><span>Minecraft</span></li>
           <li><span>VRChat</span></li>
-          <li><span>Alice in Cradle</span><i>R18</i></li>
-          <li><span>饿殍：明末千里行</span><i>已完结</i></li>
-          <li><span>魔女的夜宴</span><i>R18 · 已完结</i></li>
+          <li><span>Garry's mod</span></li>
+          <li><span>饿殍：明末千里行</span></li>
+          <li><span>魔女的夜宴</span><i>R18</i></li>
           <li><span>酒鬼女神的酒诡</span></li>
+          <li><span>MMD</span></li>
+          <li><span>Vocaloid (only a few)</span></li>
+          <li><span>Chess / Chinese Chess</span></li>
+          <li><span>VRChat: Avatar Customize</span></li>
+          <li><span>VRChat: Game world - SlashCo VR</span></li>
+          <li><span>VRChat: Game world - Ecliptica</span></li>
+          <li><span>Garry's mod: Gamemode - Slashco</span></li>
         </ul>
-        <p class="games-also">ALSO / MMD · Fish! · Ecliptica · etc.</p>
+
+        <details class="interests-panel">
+          <summary><span>兴趣详情 / Interests &amp; Games</span><span class="plus" aria-hidden="true"></span></summary>
+          <div class="interests-body">
+            <div class="interest-group">
+              <h3>Games</h3>
+              <article class="interest-entry">
+                <h4>Alice in Cradle</h4>
+                <p>《爱丽丝的摇篮》（英文名Alice in Cradle）是一款R18二次元横版动作冒险RPG游戏，采用类银河恶魔城式的非线性地图设计。</p>
+                <p>游戏以童话《爱丽丝梦游仙境》为背景，玩家扮演少女半精灵诺艾儿·柯涅尔，在魔法与科技并存的奇幻大陆艾瑞亚展开冒险。</p>
+                <blockquote class="interest-quote" lang="ja">「かわいそうはかわいい!」</blockquote>
+              </article>
+              <article class="interest-entry">
+                <h4>Minecraft</h4>
+                <p>《我的世界》（Minecraft）是一款沙盒类电子游戏。</p>
+              </article>
+              <article class="interest-entry">
+                <h4>VRChat</h4>
+                <p>《VRChat》是一款免费大型多人线上虚拟现实游戏</p>
+                <blockquote class="interest-quote interest-comment" lang="zh-CN">小地球？<br>标准的第二社会，自然也有各种神人。俗话说得好：“圈子越大，神人越多；圈子越小，神人越神”</blockquote>
+              </article>
+              <article class="interest-entry">
+                <h4>Garry's mod</h4>
+                <p>盖瑞模组（Garry's Mod，简称GMod）是一款利用Source引擎制作的沙盒游戏，原为半条命2的游戏模组</p>
+                <p>GMod开放了lua档案的制作，让对程式设计有一定概念的玩家可以轻易制作出各种千奇百怪的武器、工具及游戏模式</p>
+                <p>GMod的游戏目的跟其他的模组大不相同，它完全没有在游戏中设立任何要玩家达成的目的，而其唯一给予玩家的就只有：场景、物件，以及工具。玩家在这个游戏中不需要去在乎太多的规则，因为玩家唯一的目的就是尽情的在这些场景中玩耍：制作物件机关或拼凑型物件、产生NPC并且对他们进行各种的互动实验，以及让GMod广受众玩家青睐的功能：拍摄属于自己的图片及动画。</p>
+              </article>
+              <article class="interest-entry">
+                <h4>饿殍：明末千里行</h4>
+                <p>《饿殍：明末千里行》是由零创游戏开发的文字冒险游戏</p>
+                <p>游戏剧情：明崇祯五年（1632年），盗匪“良”受雇将四名女孩从华州运往洛阳，起初以为她们会被富户收养。途中女孩“穗”揭露真相：买家是修行千年的“豚妖”，以女童为食，穗的姐姐即因此丧命，她混入队伍意在刺杀豚妖复仇。良沿途搜集情报、判断穗话语的真伪，在饥荒与“人相食”的乱世底色中做出抉择</p>
+                <p>该游戏会涉及“复仇、刺杀、饥荒、拐卖、人食人”等黑暗元素，但期望给玩家一种正向的情绪和力量。</p>
+                <p>该作重心放在了有些悬殊年龄差的boy meet girl，但这一段相知相遇的过程，却是时刻伴随着饥渴、生命的威胁和彼此的欺骗与不信任，而这正是末世之下，复杂人心最吸引人的一面。游戏分为表线和伏线，在良和舌头押送小羊们的表线之下，还有着满穗过往的故事，这是一段深邃的，让人不忍卒读的惨剧。</p>
+              </article>
+              <article class="interest-entry">
+                <h4>魔女的夜宴</h4>
+                <p>《魔女的夜宴》（日语：サノバウィッチ，英文：SABBAT OF THE WITCH）是柚子社制作的一款R18美少女游戏</p>
+                <p>该作讲述了能读取他人感情的保科柊史因邂逅于图书室发情的绫地宁宁而加入超自研，柊史意外的吸收了魔女宁宁收集的“心之碎片”，因此一起努力收集心之碎片。接尔与因幡巡、户隐憧子、椎叶紬、假屋和奏邂逅，并且在此过程中与女主们相恋的故事。</p>
+                <blockquote class="interest-quote" lang="ja">「私のオナニーを見てください！」<br>「き…起爆スイッチです」</blockquote>
+              </article>
+              <article class="interest-entry">
+                <h4>酒鬼女神的酒诡</h4>
+                <p>《酒鬼女神的酒诡》（英文名：Drunken Goddess Reflux，日文名：ピューキー ゴッデス ショット トリック）是由Alliance Arts与WHO YOU联合开发、于2026年12月8日在Steam平台发售的俄罗斯轮盘式豪饮生存游戏，为日本独立游戏。</p>
+                <p>故事发生在地狱酒吧“万魔殿”。玩家将邂逅一位名为“梵·醺儿”的酒魔，她是一位深爱着玩家、爱到甚至想杀死玩家的病娇恶魔。她试图通过一场疯狂的烈酒对决，将玩家的灵魂永远留在地狱。</p>
+                <blockquote class="interest-quote" lang="ja">「あなたには地獄が必要なの」</blockquote>
+              </article>
+            </div>
+            <div class="interest-group">
+              <h3>Interests</h3>
+              <ul class="interest-tags">
+                <li>MMD</li>
+                <li>Vocaloid (only a few)</li>
+                <li>Chess / Chinese Chess</li>
+                <li>VRChat: Avatar Customize</li>
+                <li>VRChat: Game world - SlashCo VR</li>
+                <li>VRChat: Game world - Ecliptica</li>
+                <li>Garry's mod: Gamemode - Slashco</li>
+              </ul>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   </section>
@@ -860,51 +938,12 @@ body.intro-open{overflow:hidden}
     </div>
   </section>
 
-  <!-- ============ 03 夜谈 / After Hours ============ -->
-  <section class="section" id="notes" aria-labelledby="notesTitle">
-    <div class="wrap">
-      <header class="sec-head reveal">
-        <span class="sec-idx">03</span>
-        <h2 id="notesTitle">夜谈</h2>
-        <span class="sec-sub">After Hours / 03:17–04:20</span>
-      </header>
 
-      <div class="notes-intro reveal">
-        <p class="lead">夜里的几个问题。</p>
-        <p class="note">没有答案，也不一定有回应。</p>
-      </div>
-
-      <div class="log reveal">
-        <article class="log-row">
-          <span class="log-time">03:17</span>
-          <p class="log-quote">我们之间的关系脆弱到删除好友就结束了，不是吗？</p>
-        </article>
-        <article class="log-row">
-          <span class="log-time">03:42</span>
-          <p class="log-quote">如果孤独是人生的底色的话，那爱有什么用呢？</p>
-        </article>
-        <article class="log-row">
-          <span class="log-time">04:05</span>
-          <div>
-            <p class="log-fr" lang="fr">Je n'ai jamais été aimé.</p>
-            <p class="log-fr-cn">我从未被爱过。</p>
-          </div>
-        </article>
-        <article class="log-row">
-          <span class="log-time">04:20</span>
-          <div>
-            <p class="log-quote log-small">VRChat 糟糕透了。</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 04 房间 / Uploaded Worlds ============ -->
+  <!-- ============ 03 房间 / Uploaded Worlds ============ -->
   <section class="section" id="rooms" aria-labelledby="roomsTitle">
     <div class="wrap">
       <header class="sec-head reveal">
-        <span class="sec-idx">04</span>
+        <span class="sec-idx">03</span>
         <h2 id="roomsTitle">房间</h2>
         <span class="sec-sub">Uploaded Worlds</span>
       </header>
@@ -957,11 +996,11 @@ body.intro-open{overflow:hidden}
     </div>
   </section>
 
-  <!-- ============ 05 团体 / Joined Groups ============ -->
+  <!-- ============ 04 团体 / Joined Groups ============ -->
   <section class="section" id="groups" aria-labelledby="groupsTitle">
     <div class="wrap">
       <header class="sec-head reveal">
-        <span class="sec-idx">05</span>
+        <span class="sec-idx">04</span>
         <h2 id="groupsTitle">团体</h2>
         <span class="sec-sub">Joined Groups</span>
       </header>
@@ -995,11 +1034,11 @@ body.intro-open{overflow:hidden}
     </div>
   </section>
 
-  <!-- ============ 06 链接 / Links ============ -->
+  <!-- ============ 05 链接 / Links ============ -->
   <section class="section" id="links" aria-labelledby="linksTitle">
     <div class="wrap">
       <header class="sec-head reveal">
-        <span class="sec-idx">06</span>
+        <span class="sec-idx">05</span>
         <h2 id="linksTitle">链接</h2>
         <span class="sec-sub">Links / Elsewhere</span>
       </header>
@@ -1029,13 +1068,13 @@ body.intro-open{overflow:hidden}
     </div>
   </section>
 
-  <!-- ============ 07 游戏 / Pukey Goddess Shot Trick ============ -->
+  <!-- ============ 06 游戏 / Drunken Goddess Reflux ============ -->
   <section class="section" id="game" aria-labelledby="gameTitle">
     <div class="wrap">
       <header class="sec-head reveal">
-        <span class="sec-idx">07</span>
+        <span class="sec-idx">06</span>
         <h2 id="gameTitle">游戏</h2>
-        <span class="sec-sub">Pukey Goddess Shot Trick</span>
+        <span class="sec-sub">Drunken Goddess Reflux</span>
       </header>
 
       <div class="game-intro reveal">
@@ -1156,7 +1195,7 @@ body.intro-open{overflow:hidden}
                               </div>
                             </details>
                             <details class="source-lyrics source-endings">
-                              <summary><span>全结局与达成方法 / Endings &amp; Unlock</span><span class="plus" aria-hidden="true"></span></summary>
+                              <summary><span>全结局与达成方法 / Endings &amp; Unlock<span class="mt-badge">机翻</span></span><span class="plus" aria-hidden="true"></span></summary>
                               <div class="lyrics-body endings-body">
                                 <h4 class="ending-group">其他结局</h4>
                                   <article class="ending">
@@ -1212,7 +1251,7 @@ body.intro-open{overflow:hidden}
                               </div>
                             </details>
                             <details class="source-lyrics source-achievements">
-                              <summary><span>成就 / Achievements</span><span class="plus" aria-hidden="true"></span></summary>
+                              <summary><span>成就 / Achievements<span class="mt-badge">机翻</span></span><span class="plus" aria-hidden="true"></span></summary>
                               <div class="lyrics-body achievements-body">
                                 <p class="source-note">共 35 项成就，按类别列出。</p>
                                 <div class="ach-group">
@@ -1521,11 +1560,11 @@ body.intro-open{overflow:hidden}
     </div>
   </section>
 
-  <!-- ============ 08 更多 / More ============ -->
+  <!-- ============ 07 更多 / More ============ -->
   <section class="section" id="more" aria-labelledby="moreTitle">
     <div class="wrap">
       <header class="sec-head reveal">
-        <span class="sec-idx">08</span>
+        <span class="sec-idx">07</span>
         <h2 id="moreTitle">更多</h2>
         <span class="sec-sub">More / Sources</span>
       </header>
@@ -1578,7 +1617,7 @@ body.intro-open{overflow:hidden}
                 </li>
 
               </ol>
-              <p class="source-note">第三句《酒鬼女神的酒诡》的完整引用与档案见 <a href="#game">07 游戏 →</a>。</p>
+              <p class="source-note">第三句《酒鬼女神的酒诡》的完整引用与档案见 <a href="#game">06 游戏 →</a>。</p>
             </div>
         </div>
       </details>
@@ -1614,6 +1653,643 @@ body.intro-open{overflow:hidden}
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+  /* ---------- 0. 三语切换：中 / 日 / EN ---------- */
+  const I18N = {
+  "en": {
+    "跳到主要内容 / Skip to content": "Skip to content",
+    "雪落空山": "Snow on the Empty Mountain",
+    "Snowfall · 雪落空山 · VRChat": "Snowfall · Snow on the Empty Mountain · VRChat",
+    "跳过 / Skip": "Skip",
+    "真白 冬雪 · 雪落空山": "Mashiro Fuyuyuki · Snow on the Empty Mountain",
+    "档案": "Profile",
+    "状态": "Status",
+    "房间": "Rooms",
+    "团体": "Groups",
+    "链接": "Links",
+    "游戏": "Game",
+    "更多": "More",
+    "Online": "Online",
+    "Restarting...": "Restarting...",
+    "现在": "Now",
+    "称呼": "Pronoun",
+    "进入档案": "Enter Profile",
+    "三个房间": "Three rooms",
+    "BOOTH 小店 ↗": "BOOTH Shop ↗",
+    "Current avatar": "Current avatar",
+    "Scroll": "Scroll",
+    "PROFILE": "PROFILE",
+    "STATES": "STATES",
+    "ROOMS": "ROOMS",
+    "GROUPS": "GROUPS",
+    "LINKS": "LINKS",
+    "GAME": "GAME",
+    "MORE": "MORE",
+    "Profile / プロフィール": "Profile",
+    "Avatar & Status": "Avatar & Status",
+    "Uploaded Worlds": "Uploaded Worlds",
+    "Joined Groups": "Joined Groups",
+    "Links / Elsewhere": "Links / Elsewhere",
+    "More / Sources": "More / Sources",
+    "File 001 / 档案": "File 001 / Profile",
+    "类型": "Type",
+    "地图": "Map",
+    "小店": "Shop",
+    "语言": "Languages",
+    "三个 ↓": "Three ↓",
+    "中文 / 日本語 / English": "Chinese / Japanese / English",
+    "Games / 近期": "Games",
+    "半退坑": "Partly retired",
+    "已完结": "Completed",
+    "R18 · 已完结": "R18 · Completed",
+    "ALSO / MMD · Fish! · Ecliptica · etc.": "ALSO / MMD · Fish! · Ecliptica · etc.",
+    "Some nights I am": "Some nights I am",
+    "one of these.": "one of these.",
+    "点击卡片切换状态。": "Click a card to switch state.",
+    "State 01": "State 01",
+    "State 02": "State 02",
+    "State 03": "State 03",
+    "State 04": "State 04",
+    "State 05": "State 05",
+    "State 06": "State 06",
+    "State 07": "State 07",
+    "切换图片 / Switch": "Switch image",
+    "三个房间。": "Three rooms.",
+    "做了三个地图。它们都还在。": "Three worlds were made. They're all still here.",
+    "Uploaded World 01": "Uploaded World 01",
+    "Uploaded World 02": "Uploaded World 02",
+    "Uploaded World 03": "Uploaded World 03",
+    "「晚安」咖啡居": "Goodnight Cafe",
+    "一个叫「晚安」的咖啡屋。可以坐到很晚。": "A cafe called Goodnight. You can stay until late.",
+    "孤幽独室": "Single gloom Simple room",
+    "一个人的房间。": "A room for one.",
+    "隐藏的一间房。": "A hidden room.",
+    "Open in VRChat ↗": "Open in VRChat ↗",
+    "18 个名字，和一句 etc.": "18 names, and an etc.",
+    "有些还在，有些只是列表里的名字。": "Some are still around; some are only names on a list.",
+    "GitHub / Repository": "GitHub / Repository",
+    "Open ↗": "Open ↗",
+    "BOOTH / Shop": "BOOTH / Shop",
+    "Elsewhere": "Elsewhere",
+    "Email ↗": "Email ↗",
+    "《酒鬼女神的酒诡》": "Drunken Goddess Reflux",
+    "文本、结局与成就，收在这里。": "Texts, endings, and achievements, all here.",
+    "文本节选 / Excerpts": "Excerpts",
+    "设定文本 / Texts": "Texts",
+    "游戏内的设定文本，共 17 节。": "17 lore texts from the game.",
+    "全结局与达成方法 / Endings & Unlock": "Endings & Unlock",
+    "成就 / Achievements": "Achievements",
+    "共 35 项成就，按类别列出。": "35 achievements, grouped by category.",
+    "开发者": "Developer",
+    "发行商": "Publisher",
+    "References / 引用": "References",
+    "引用来源": "Sources",
+    "2 References / 默认关闭": "2 References / Closed by default",
+    "以下为简介中前两句引用，默认折叠。": "The first two quotes from the profile, collapsed by default.",
+    "歌词全文 / Full Lyrics": "Full Lyrics",
+    "词曲": "Words & Music",
+    "台词节选 / Transcript": "Transcript",
+    "出品": "Produced by",
+    "第三句《酒鬼女神的酒诡》的完整引用与档案见": "The third quote, “Drunken Goddess Reflux”, with its full citation and archive, is in",
+    "06 游戏 →": "06 Game →",
+    "。": ".",
+    "Back to top ↑": "Back to top ↑",
+    "Online · Restarting...": "Online · Restarting...",
+    "兴趣详情 / Interests & Games": "Interest details / Interests & Games",
+    "Games": "Games",
+    "Interests": "Interests",
+    "《爱丽丝的摇篮》（英文名Alice in Cradle）是一款R18二次元横版动作冒险RPG游戏，采用类银河恶魔城式的非线性地图设计。": "Alice in Cradle is an R18 2D side-scrolling action-adventure RPG with a Metroidvania-style, non-linear map.",
+    "游戏以童话《爱丽丝梦游仙境》为背景，玩家扮演少女半精灵诺艾儿·柯涅尔，在魔法与科技并存的奇幻大陆艾瑞亚展开冒险。": "Set against the background of Alice's Adventures in Wonderland, you play as Noel Corne, a half-elf girl, exploring the fantasy continent of Aria, where magic and technology coexist.",
+    "《我的世界》（Minecraft）是一款沙盒类电子游戏。": "Minecraft is a sandbox video game.",
+    "《VRChat》是一款免费大型多人线上虚拟现实游戏": "VRChat is a free-to-play, massively multiplayer online virtual reality game.",
+    "盖瑞模组（Garry's Mod，简称GMod）是一款利用Source引擎制作的沙盒游戏，原为半条命2的游戏模组": "Garry's Mod (GMod) is a sandbox game built on the Source engine, originally a mod for Half-Life 2.",
+    "GMod开放了lua档案的制作，让对程式设计有一定概念的玩家可以轻易制作出各种千奇百怪的武器、工具及游戏模式": "GMod opens up the creation of Lua scripts, letting players with a little programming knowledge easily make all kinds of bizarre weapons, tools, and game modes.",
+    "GMod的游戏目的跟其他的模组大不相同，它完全没有在游戏中设立任何要玩家达成的目的，而其唯一给予玩家的就只有：场景、物件，以及工具。玩家在这个游戏中不需要去在乎太多的规则，因为玩家唯一的目的就是尽情的在这些场景中玩耍：制作物件机关或拼凑型物件、产生NPC并且对他们进行各种的互动实验，以及让GMod广受众玩家青睐的功能：拍摄属于自己的图片及动画。": "GMod's purpose is very different from other mods: it sets no goal for the player and gives you only the scene, objects, and tools. There is no need to worry about rules—the only aim is to enjoy yourself in these spaces: build contraptions and assemble objects, spawn NPCs and run all kinds of interaction experiments on them, and—the feature that won GMod its wide popularity—shoot your own photos and animations.",
+    "《饿殍：明末千里行》是由零创游戏开发的文字冒险游戏": "The Hungry Lamb: Traveling in the Late Ming Dynasty is a text adventure game developed by Zero Creation Games.",
+    "游戏剧情：明崇祯五年（1632年），盗匪“良”受雇将四名女孩从华州运往洛阳，起初以为她们会被富户收养。途中女孩“穗”揭露真相：买家是修行千年的“豚妖”，以女童为食，穗的姐姐即因此丧命，她混入队伍意在刺杀豚妖复仇。良沿途搜集情报、判断穗话语的真伪，在饥荒与“人相食”的乱世底色中做出抉择": "Story: In the fifth year of Chongzhen in the Ming dynasty (1632), the bandit “Liang” is hired to transport four girls from Huazhou to Luoyang; at first he believes they are to be adopted by wealthy families. On the road, the girl “Sui” reveals the truth: the buyer is a thousand-year-old “pig demon” that feeds on girls. Sui's older sister died for that reason, and Sui has joined the group to assassinate the demon and take revenge. Liang gathers information along the way, judges whether Sui is telling the truth, and makes choices against the backdrop of famine and a world where people eat people.",
+    "该游戏会涉及“复仇、刺杀、饥荒、拐卖、人食人”等黑暗元素，但期望给玩家一种正向的情绪和力量。": "The game touches on dark themes such as revenge, assassination, famine, trafficking, and cannibalism, but hopes to leave players with a positive feeling and strength.",
+    "该作重心放在了有些悬殊年龄差的boy meet girl，但这一段相知相遇的过程，却是时刻伴随着饥渴、生命的威胁和彼此的欺骗与不信任，而这正是末世之下，复杂人心最吸引人的一面。游戏分为表线和伏线，在良和舌头押送小羊们的表线之下，还有着满穗过往的故事，这是一段深邃的，让人不忍卒读的惨剧。": "The work centers on a boy-meets-girl story with a considerable age gap, but their meeting is always accompanied by hunger and thirst, threats to life, and mutual deceit and distrust—which is exactly what makes complex human hearts so compelling in an end-of-the-world setting. The game has a surface storyline and a hidden one: beneath the surface line of Liang and Shetou escorting the little lambs lies Mansui's past, a deep tragedy that is hard to bear reading.",
+    "《魔女的夜宴》（日语：サノバウィッチ，英文：SABBAT OF THE WITCH）是柚子社制作的一款R18美少女游戏": "Sabbat of the Witch (Japanese: サノバウィッチ) is an R18 bishoujo game produced by Yuzusoft.",
+    "该作讲述了能读取他人感情的保科柊史因邂逅于图书室发情的绫地宁宁而加入超自研，柊史意外的吸收了魔女宁宁收集的“心之碎片”，因此一起努力收集心之碎片。接尔与因幡巡、户隐憧子、椎叶紬、假屋和奏邂逅，并且在此过程中与女主们相恋的故事。": "It tells the story of Hoshikawa Shuuji, who can read others' emotions, joining the Supernatural Research Club after meeting Aya Kagami, who is in heat in the library. He accidentally absorbs a “shard of the heart” collected by the witch Nene, so they work together to collect them. He then meets Meguru Inaba, Touko Togakushi, Tsumugi Shiiba, and Wakana Katsuragi, and falls in love with the heroines along the way.",
+    "故事发生在地狱酒吧“万魔殿”。玩家将邂逅一位名为“梵·醺儿”的酒魔，她是一位深爱着玩家、爱到甚至想杀死玩家的病娇恶魔。她试图通过一场疯狂的烈酒对决，将玩家的灵魂永远留在地狱。": "The story is set in the hellish bar “Pandemonium”. You meet a succubus named “Femme Soule”, a yandere demon who loves you so much she even wants to kill you. She tries to use a crazy liquor duel to keep your soul in hell forever.",
+    "Bad End - 永劫沉沦 / PERDITION": "Bad End - PERDITION",
+    "Bad End - 甜心已死 / DARLING DIED": "Bad End - DARLING DIED",
+    "Bad End - 自我亵渎 / SELF POLLUSION": "Bad End - SELF POLLUSION",
+    "True End? - 重见繁星 / RIVEDER LE STELLE": "True End? - RIVEDER LE STELLE",
+    "Bad End - 心生地狱 / BEHOLD, HELL IS WITHIN YOU": "Bad End - BEHOLD, HELL IS WITHIN YOU",
+    "Bad End - 为你沉醉 / LUSSURIA": "Bad End - LUSSURIA",
+    "Bad End - 极寒冰狱 / COCYTUS": "Bad End - COCYTUS",
+    "Bad End - 潘多拉魔盒 / PANDORA'S BOX": "Bad End - PANDORA'S BOX",
+    "True End - 女神重临 / GODDESS REGAINED": "True End - GODDESS REGAINED",
+    "失乐园 / PARADISE LOST": "PARADISE LOST",
+    "为地狱干杯 / A TOAST TO HELL": "A TOAST TO HELL",
+    "达成方式：在没有剩余生命时输给醺儿（醉酒度超过上限）": "How to unlock: Lose to Femme Soule when you have no lives left (intoxication exceeds the limit).",
+    "达成方式：醉酒度超过上限10以上且有剩余生命的情况下从厕所返回时概率触发，疑似存在保底机制，不会花完三条命都没达成": "How to unlock: Triggered by chance when returning from the restroom while your intoxication is 10 or more over the limit and you still have lives remaining. There seems to be a pity mechanism, as it will not take all three lives without triggering.",
+    "达成方式：使用卡牌“冷静”将醉酒度上限降为0": "How to unlock: Use the card “Calm” to lower the intoxication limit to 0.",
+    "达成方式：在等级1,2第3轮胜利后与镜子对话获得白银/黄金之钥，随后醺儿会将钥匙吞下，进入等级3，使她吐出钥匙后对话，选择“想开门”": "How to unlock: Win round 3 of levels 1 and 2, then talk to the mirror to obtain the Silver/Golden Key. Femme Soule will swallow the keys; enter level 3, make her spit them out, talk to her, and choose “I want to open the door.”",
+    "达成方式：醺儿吐出钥匙后对话，选择“想封闭地狱”。若持有“女神碎片”，则之后的动画中选择“畏惧现实的痛苦”": "How to unlock: After Femme Soule spits out the key, talk to her and choose “I want to seal Hell.” If you hold the Goddess Fragment, choose “Fear the pain of reality” in the following cutscene.",
+    "达成方式：进入醺儿的房间3次（进房方法：使醺儿的醉酒度超过上限10以上）": "How to unlock: Enter Femme Soule’s room 3 times. (To enter: raise Femme Soule’s intoxication to more than 10 above the limit.)",
+    "达成方式：与厕所镜子中的“受诅咒之魂”对话三次（每次进入厕所仅可对话一次），其他条件与结局“重见繁星/RIVEDER LE STELLE”相同": "How to unlock: Talk to the “Cursed Soul” in the restroom mirror three times (only once per visit to the restroom). All other conditions are the same as for the ending “RIVEDER LE STELLE.”",
+    "达成方式：在醺儿的房间中找到第一幅画：酒魔，随后在厕所找到第二幅画：腐败，随后在大厅盔甲旁找到第三幅画：丰饶女神": "How to unlock: In Femme Soule’s room, find the first painting, “The Alcohol Demon”; then find the second painting, “Decay,” in the restroom; then find the third painting, “The Goddess of Abundance,” beside the armor in the hall.",
+    "达成方式：使用卡牌“呕吐之吻”击败醺儿后获得“女神碎片”，随后在等级4第3轮胜利后选择“封闭地狱”": "How to unlock: Defeat Femme Soule with the card “Pukey Kiss” to obtain the “Goddess Fragment,” then win round 3 of level 4 and choose “Seal Hell.”",
+    "达成方式：在等级4第3轮胜利后选择“继续干杯”（进入等级4的方法：同时持有“女神碎片”“白银之钥”“黄金之钥”，并与醺儿对话选择“想封闭地狱”，且在之后的动画中选择“吞下现实的痛苦”）": "How to unlock: After winning round 3 of level 4, choose “Keep toasting.” (To enter level 4: hold the Goddess Fragment, Silver Key, and Golden Key at the same time; talk to Femme Soule and choose “I want to seal Hell”; then choose “Swallow the pain of reality” in the following cutscene.)",
+    "达成方式：解锁地狱的99场对决（需要达成结局“失乐园/PARADISE LOST”）后在第99轮胜利": "How to unlock: Unlock Hell’s 99 Duels (requires reaching the ending “PARADISE LOST”), then win the 99th round.",
+    "碎碎念：依旧RNG": "Side note: Still RNG.",
+    "碎碎念：“最难”的结局之一": "Side note: One of the “hardest” endings.",
+    "碎碎念：疑似“最难”的结局之一": "Side note: Possibly one of the “hardest” endings.",
+    "碎碎念：真结局，但并非好结局": "Side note: The true ending, but not a good ending.",
+    "碎碎念：结婚！": "Side note: Getting married!",
+    "其他结局": "Other Endings",
+    "Happy End": "Happy End",
+    "杂项成就": "Miscellaneous Achievements",
+    "酒相关成就": "Alcohol Achievements",
+    "钥匙相关成就": "Key Achievements",
+    "结局相关成就": "Ending Achievements",
+    "解锁方式均为喝下对应酒": "All are unlocked by drinking the corresponding alcohol.",
+    "达成对应结局即可获得": "Unlocked by reaching the corresponding ending.",
+    "亲爱的，你的第一次被我夺走了哦": "My darling, I took your first time, you know.",
+    "呕……呕……": "Urp... urp...",
+    "你想怎么玩我都陪你哦": "However you want to play, I'll keep you company.",
+    "诶~？之前有这个吗？": "Eh? Was this here before?",
+    "虽然很遗憾，但地狱里也是有币能使鬼推磨呢~": "Sadly, even in Hell, money makes the devil go round.",
+    "……这个……是不是真的不太妙啊……？": "Um... isn't this... really bad...?",
+    "我在此起誓，会永远和亲爱的一起干杯哦。": "I swear here and now: I will forever toast with my darling.",
+    "做了个好梦吗？": "Did you have a nice dream?",
+    "来吧，从这里开始才是真正的地狱哦？": "Come now—Hell truly begins from here, you know?",
+    "难受吗？痛苦吗？死掉就能解脱了呀。": "Are you hurting? Suffering? Death will set you free.",
+    "等……等一下……接吻……？！": "W-wait a moment... a kiss...?!",
+    "把一切全部吐出来": "Spit it all out.",
+    "天堂也好，地狱也罢，全凭亲爱的心意哦。": "Heaven or Hell—it's all up to what my darling wishes.",
+    "把一切全都吐出来，痛快一下吧？": "Spit everything out and feel better, hm?",
+    "亲爱的，把你的烦躁全部发泄在我身上就好哦。": "Darling, just take out all your irritation on me.",
+    "全~部交给我就好~": "Leave it a~ll to me~",
+    "开始想做点更刺激的事了吧？": "Getting in the mood for something more exciting, aren't you?",
+    "一般做法已经没法满足你的身体了呢。": "Ordinary methods can no longer satisfy your body.",
+    "爱会宽恕一切罪孽哦。": "Love forgives every sin.",
+    "嘻嘻……因为我想快点让你升天嘛……": "Hehe... because I want to send you to heaven soon...",
+    "什么都没写……！亲爱的，这个没中哦！": "There's nothing written here...! Darling, this one didn't hit!",
+    "你可要好好负起把我灌醉的责任哦。": "You'd better take full responsibility for getting me drunk.",
+    "罪恶之钥。开启和关闭地狱之物。": "The Key of Sin. The thing that opens and closes Hell.",
+    "赦免之钥。开启和关闭地狱之物。": "The Key of Absolution. The thing that opens and closes Hell.",
+    "母性存在之钥。封印恶魔、解放女神之物。": "The Key of the Maternal Being. The thing that seals demons and frees the Goddess.",
+    "这样就能永远在一起了吧？": "Now we can be together forever, right?",
+    "……是、是我让你喝太多了……吗？": "D-did I make you drink too much...?",
+    "自己一个人先升天，未免有点太逊了吧？": "Going to heaven all by yourself first is a little uncool, isn't it?",
+    "地狱，可一直在等着你呢。": "Hell has been waiting for you all along.",
+    "是你需要地狱哦。": "It's you who needs Hell.",
+    "你对我太沉醉了吧？": "You're way too drunk on me, aren't you?",
+    "我会用我的爱，好~好帮你消毒的~": "I'll disinfect you re~ally thoroughly with my love~",
+    "死掉，然后把这一切都忘掉吧。": "Die, and forget all of this.",
+    "拜拜。": "Bye-bye.",
+    "要一~直，一直~~在一起哦。": "Let's stay toge~ther, forever~.",
+    "开场动画解锁": "Unlocked by watching the opening.",
+    "首次战胜醺儿解锁": "Unlocked by defeating Femme Soule for the first time.",
+    "首次使用手牌解锁": "Unlocked by using a hand card for the first time.",
+    "与场地中随机刷新的兔子玩偶交互解锁": "Unlocked by interacting with the rabbit doll that randomly appears in the venue.",
+    "持有金币数降为0时解锁": "Unlocked when your coin count drops to 0.",
+    "使醺儿喝下一杯度数为上限（99）的酒解锁": "Unlocked by making Femme Soule drink a glass with the maximum strength (99).",
+    "首次进入“地狱的99场对决”解锁": "Unlocked by entering “Hell’s 99 Duels” for the first time.",
+    "使醺儿“超醉”（醉酒度超过上限10以上）后，进入吧台内侧房间解锁": "Unlocked by making Femme Soule “overdrunk” (intoxication more than 10 above the limit), then entering the room behind the bar.",
+    "持有三把钥匙，选择“想封闭地狱”，进入等级4解锁": "Unlocked by holding all three keys, choosing “I want to seal Hell,” and entering level 4.",
+    "触发“梵诡·宿醉”解锁": "Unlocked by triggering “Femme Trick: Hangover.”",
+    "使用卡牌“呕吐之吻”解锁": "Unlocked by using the card “Pukey Kiss.”",
+    "有剩余生命的情况下首次进入厕所解锁": "Unlocked by entering the restroom for the first time while you still have lives.",
+    "与“傲慢之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“天堂地狱”": "Interact with the “Soul of Pride” to unlock this drink. Drinking it during roulette grants the card “Heaven and Hell.”",
+    "与“嫉妒之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“重置一饮”": "Interact with the “Soul of Envy” to unlock this drink. Drinking it during roulette grants the card “Reset the Drink.”",
+    "与“暴怒之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“碎杯破局”": "Interact with the “Soul of Wrath” to unlock this drink. Drinking it during roulette grants the card “Shatter the Glass.”",
+    "与“怠惰之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“错乱之钟”": "Interact with the “Soul of Sloth” to unlock this drink. Drinking it during roulette grants the card “Clock of Confusion.”",
+    "与“贪婪之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“恶魔的祝福”": "Interact with the “Soul of Greed” to unlock this drink. Drinking it during roulette grants the card “Demon’s Blessing.”",
+    "与“暴食之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“兴奋剂”": "Interact with the “Soul of Gluttony” to unlock this drink. Drinking it during roulette grants the card “Stimulant.”",
+    "与“色欲之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“呕吐之吻”": "Interact with the “Soul of Lust” to unlock this drink. Drinking it during roulette grants the card “Pukey Kiss.”",
+    "使用卡牌“天堂地狱”、触发“梵诡·地狱生命之水”“梵诡·殊死一搏”“梵诡·末日决战”等情况下可以见到该酒": "This drink can appear after using the card “Heaven and Hell” or triggering “Femme Trick: Hellspirytus,” “Femme Trick: Desperate Gambit,” “Femme Trick: Armageddon,” and others.",
+    "使用卡牌“天堂地狱”、触发“梵诡·酒后水”“梵诡·末日决战”等情况下可以见到该“酒”": "This “drink” can appear after using the card “Heaven and Hell” or triggering “Femme Trick: After-Drinking Water,” “Femme Trick: Armageddon,” and others.",
+    "触发“梵诡·阿斯塔龙舌兰”可以见到该酒": "This drink can appear when “Femme Trick: Astaquila” is triggered.",
+    "获得“白银之钥”解锁（第一次与酒吧内的镜子互动）": "Unlocked by obtaining the “Silver Key” (first interaction with the mirror in the bar).",
+    "获得“黄金之钥”解锁（第二次与酒吧内的镜子互动）": "Unlocked by obtaining the “Golden Key” (second interaction with the mirror in the bar).",
+    "获得“女神碎片”解锁（使用卡牌“呕吐之吻”击败醺儿）": "Unlocked by obtaining the “Goddess Fragment” (defeat Femme Soule with the card “Pukey Kiss”).",
+    "达成结局“极寒冰狱/COCYTUS”解锁": "Unlocked by reaching the ending “COCYTUS.”",
+    "额外知识：“阿斯塔”对应所罗门七十二柱魔神之一“阿斯塔禄/阿斯塔罗斯（Astaroth）”，是梵·醺儿的恶魔真名，也是其原型": "Extra lore: “Asta” corresponds to “Astaroth,” one of the 72 demons of Solomon—the true demon name of Femme Soule and the model for her character.",
+    "初次干杯": "First Toast",
+    "呕吐": "Pukey",
+    "酒诡": "Drunken Deception",
+    "兔子": "Bunny",
+    "穷光蛋": "Flat Broke",
+    "99": "99",
+    "订婚之杯": "Engagement Shot",
+    "共度一夜": "One-Night Stand",
+    "谵妄": "DELIRIUM",
+    "烂醉": "Bad Buzz",
+    "呕吐之吻": "Pukey Kiss",
+    "极寒冰狱": "COCYTUS",
+    "路西法苦艾酒": "Lucifabsinthe",
+    "利维坦阿夸维特": "Leviavit",
+    "撒旦伏特加": "Satavodka",
+    "贝尔芬格蜂蜜酒": "Belphemead",
+    "玛门君度": "Mammotreau",
+    "别西卜波本": "Beelzebourbon",
+    "阿斯莫德杏仁酒": "Asmoretto",
+    "地狱生命之水": "Hellspirytus",
+    "水": "Water",
+    "阿斯塔龙舌兰": "Astaquila",
+    "白银之钥": "Silver Key",
+    "黄金之钥": "Golden Key",
+    "女神碎片": "Goddess Fragment",
+    "永劫沉沦": "PERDITION",
+    "甜心已死": "DARLING DIED",
+    "自我亵渎": "SELF POLLUSION",
+    "重见繁星": "RIVEDER LE STELLE",
+    "心生地狱": "BEHOLD, HELL IS WITHIN YOU",
+    "为你沉醉": "LUSSURIA",
+    "进来了~": "I'm In",
+    "潘多拉魔盒": "PANDORA'S BOX",
+    "女神重临": "GODDESS REGAINED",
+    "失乐园": "PARADISE LOST",
+    "游戏剧情发生在地狱酒吧“万魔殿”，玩家扮演彷徨的灵魂，与恶魔“梵·醺儿”进行一场以烈酒为赌注的俄罗斯轮盘赌形式的豪饮生存战。": "The story unfolds in Pandemonium, a bar in Hell. You play a wandering soul and face the demon Femme Soule in a Russian-roulette-style drinking survival game, with strong liquor as the stake.",
+    "玩家需从酒精浓度各异的酒杯中选择并饮用，目标是将对手灌醉以取得胜利；也可以探索以 3D 打造的地狱酒吧场景，揭开隐藏的秘密。": "Choose and drink from glasses of varying strength; your goal is to drink your opponent under the table to win. You can also explore a 3D hell-bar and uncover its hidden secrets.",
+    "《酒鬼女神的酒诡（ピューキー ゴッデス ショット トリック）》": "Drunken Goddess Reflux",
+    "Pukey Goddess Shot Trick": "Drunken Goddess Reflux",
+    "酒鬼女神的酒诡": "Drunken Goddess Reflux",
+    "Alice in Cradle": "Alice in Cradle",
+    "Minecraft": "Minecraft",
+    "Garry's mod": "Garry's Mod",
+    "饿殍：明末千里行": "The Hungry Lamb: Traveling in the Late Ming Dynasty",
+    "魔女的夜宴": "Sabbat of the Witch",
+    "小地球？": "A little Earth?",
+    "标准的第二社会，自然也有各种神人。俗话说得好：“圈子越大，神人越多；圈子越小，神人越神”": "A standard second society, so of course it has all kinds of eccentrics. As the saying goes: “The bigger the circle, the more eccentrics; the smaller the circle, the more god-tier the eccentrics.”",
+    "Drunken Goddess Reflux": "Drunken Goddess Reflux",
+    "《酒鬼女神的酒诡》（英文名：Drunken Goddess Reflux，日文名：ピューキー ゴッデス ショット トリック）是由Alliance Arts与WHO YOU联合开发、于2026年12月8日在Steam平台发售的俄罗斯轮盘式豪饮生存游戏，为日本独立游戏。": "Drunken Goddess Reflux (Japanese title: ピューキー ゴッデス ショット トリック) was jointly developed by Alliance Arts and WHO YOU and released on Steam on December 8, 2026. It is a Japanese indie game: a Russian-roulette-style drinking survival game.",
+    "机翻": "Machine translation",
+    "Vocaloid (only a few)": "Vocaloid (only a few)",
+    "Chess / Chinese Chess": "Chess / Chinese Chess",
+    "VRChat: Avatar Customize": "VRChat: Avatar Customize",
+    "VRChat: Game world - SlashCo VR": "VRChat: Game world - SlashCo VR",
+    "VRChat: Game world - Ecliptica": "VRChat: Game world - Ecliptica",
+    "Garry's mod: Gamemode - Slashco": "Garry's mod: Gamemode - Slashco"
+  },
+  "ja": {
+    "跳到主要内容 / Skip to content": "メインコンテンツへスキップ",
+    "雪落空山": "雪降る空山",
+    "Snowfall · 雪落空山 · VRChat": "Snowfall · 雪降る空山 · VRChat",
+    "跳过 / Skip": "スキップ",
+    "真白 冬雪 · 雪落空山": "真白 冬雪 · 雪降る空山",
+    "档案": "プロフィール",
+    "状态": "ステータス",
+    "房间": "部屋",
+    "团体": "グループ",
+    "链接": "リンク",
+    "游戏": "ゲーム",
+    "更多": "その他",
+    "Online": "オンライン",
+    "Restarting...": "再起動中...",
+    "现在": "現在",
+    "称呼": "呼び方",
+    "进入档案": "プロフィールへ",
+    "三个房间": "三つの部屋",
+    "BOOTH 小店 ↗": "BOOTH ショップ ↗",
+    "Current avatar": "現在のアバター",
+    "Scroll": "スクロール",
+    "PROFILE": "プロフィール",
+    "STATES": "ステータス",
+    "ROOMS": "部屋",
+    "GROUPS": "グループ",
+    "LINKS": "リンク",
+    "GAME": "ゲーム",
+    "MORE": "その他",
+    "Profile / プロフィール": "プロフィール",
+    "Avatar & Status": "アバター & ステータス",
+    "Uploaded Worlds": "アップロードしたワールド",
+    "Joined Groups": "参加中のグループ",
+    "Links / Elsewhere": "リンク / その他",
+    "More / Sources": "その他 / 出典",
+    "File 001 / 档案": "File 001 / プロフィール",
+    "类型": "タイプ",
+    "地图": "マップ",
+    "小店": "ショップ",
+    "语言": "言語",
+    "三个 ↓": "三つ ↓",
+    "中文 / 日本語 / English": "中国語 / 日本語 / 英語",
+    "Games / 近期": "ゲーム",
+    "半退坑": "半引退",
+    "已完结": "完結",
+    "R18 · 已完结": "R18 · 完結",
+    "ALSO / MMD · Fish! · Ecliptica · etc.": "ALSO / MMD · Fish! · Ecliptica · etc.",
+    "Some nights I am": "ある夜の私は",
+    "one of these.": "この中のひとつ。",
+    "点击卡片切换状态。": "カードをクリックして状態を切り替え。",
+    "State 01": "状態 01",
+    "State 02": "状態 02",
+    "State 03": "状態 03",
+    "State 04": "状態 04",
+    "State 05": "状態 05",
+    "State 06": "状態 06",
+    "State 07": "状態 07",
+    "切换图片 / Switch": "画像を切り替える",
+    "三个房间。": "三つの部屋。",
+    "做了三个地图。它们都还在。": "三つのワールドを作った。どれもまだここにある。",
+    "Uploaded World 01": "アップロードワールド 01",
+    "Uploaded World 02": "アップロードワールド 02",
+    "Uploaded World 03": "アップロードワールド 03",
+    "「晚安」咖啡居": "「おやすみ」カフェ",
+    "一个叫「晚安」的咖啡屋。可以坐到很晚。": "「おやすみ」というカフェ。夜遅くまでいられる。",
+    "孤幽独室": "孤幽独室",
+    "一个人的房间。": "ひとりの部屋。",
+    "隐藏的一间房。": "隠された一室。",
+    "Open in VRChat ↗": "VRChatで開く ↗",
+    "18 个名字，和一句 etc.": "18の名前と、ひとつの etc.",
+    "有些还在，有些只是列表里的名字。": "まだいるものもいれば、リストの名前だけのものもいる。",
+    "GitHub / Repository": "GitHub / リポジトリ",
+    "Open ↗": "開く ↗",
+    "BOOTH / Shop": "BOOTH / ショップ",
+    "Elsewhere": "その他",
+    "Email ↗": "メール ↗",
+    "《酒鬼女神的酒诡》": "『ピューキー ゴッデス ショット トリック』",
+    "文本、结局与成就，收在这里。": "テキスト、エンディング、実績をここに。",
+    "文本节选 / Excerpts": "本文抜粋",
+    "设定文本 / Texts": "設定テキスト",
+    "游戏内的设定文本，共 17 节。": "ゲーム内の設定テキスト、全17節。",
+    "全结局与达成方法 / Endings & Unlock": "全エンディングと解放条件",
+    "成就 / Achievements": "実績",
+    "共 35 项成就，按类别列出。": "実績35項目、カテゴリ別。",
+    "开发者": "開発",
+    "发行商": "発売",
+    "References / 引用": "出典 / 引用",
+    "引用来源": "引用元",
+    "2 References / 默认关闭": "2件の引用 / 既定で閉じる",
+    "以下为简介中前两句引用，默认折叠。": "プロフィールの前の二つの引用。既定で折りたたみ。",
+    "歌词全文 / Full Lyrics": "歌詞全文",
+    "词曲": "作詞・作曲",
+    "台词节选 / Transcript": "台詞抜粋",
+    "出品": "制作",
+    "第三句《酒鬼女神的酒诡》的完整引用与档案见": "第三の引用『ピューキー ゴッデス ショット トリック』の完全な引用とアーカイブは",
+    "06 游戏 →": "06 ゲーム →",
+    "。": "。",
+    "Back to top ↑": "トップへ戻る ↑",
+    "Online · Restarting...": "オンライン · 再起動中...",
+    "兴趣详情 / Interests & Games": "興味の詳細 / Interests & Games",
+    "Games": "ゲーム",
+    "Interests": "興味・関心",
+    "《爱丽丝的摇篮》（英文名Alice in Cradle）是一款R18二次元横版动作冒险RPG游戏，采用类银河恶魔城式的非线性地图设计。": "Alice in Cradleは、R18の2D横スクロールアクションアドベンチャーRPG。メトロイドヴァニア風の非線形マップを採用している。",
+    "游戏以童话《爱丽丝梦游仙境》为背景，玩家扮演少女半精灵诺艾儿·柯涅尔，在魔法与科技并存的奇幻大陆艾瑞亚展开冒险。": "童話『不思議の国のアリス』を背景に、プレイヤーは少女のハーフエルフ、ノエル・コルネルとなり、魔法と科学が共存するファンタジー大陸エレアで冒険を繰り広げる。",
+    "《我的世界》（Minecraft）是一款沙盒类电子游戏。": "『マインクラフト』（Minecraft）はサンドボックス系のビデオゲームだ。",
+    "《VRChat》是一款免费大型多人线上虚拟现实游戏": "『VRChat』は無料の大規模マルチプレイヤーオンライン仮想現実ゲームだ。",
+    "盖瑞模组（Garry's Mod，简称GMod）是一款利用Source引擎制作的沙盒游戏，原为半条命2的游戏模组": "Garry's Mod（GMod）はSourceエンジンで作られたサンドボックスゲームで、もとは『ハーフライフ2』のゲームMOD。",
+    "GMod开放了lua档案的制作，让对程式设计有一定概念的玩家可以轻易制作出各种千奇百怪的武器、工具及游戏模式": "GModはLuaスクリプトの制作を開放し、プログラミングの概念を少し理解しているプレイヤーなら、奇想天外な武器・ツール・ゲームモードを簡単に作れる。",
+    "GMod的游戏目的跟其他的模组大不相同，它完全没有在游戏中设立任何要玩家达成的目的，而其唯一给予玩家的就只有：场景、物件，以及工具。玩家在这个游戏中不需要去在乎太多的规则，因为玩家唯一的目的就是尽情的在这些场景中玩耍：制作物件机关或拼凑型物件、产生NPC并且对他们进行各种的互动实验，以及让GMod广受众玩家青睐的功能：拍摄属于自己的图片及动画。": "GModの目的は他のMODと大きく異なり、プレイヤーに達成すべき目標を何も設けていない。与えられるのはただ、シーン、オブジェクト、ツールだけ。ルールを気にする必要はなく、唯一の目的はこれらの場所で思い切り遊ぶことだ。オブジェクトや仕掛けを作ったり、組み合わせたり、NPCを発生させて様々な相互作用の実験をしたり、GModが広く支持されるようになった機能——自分だけの画像やアニメーションを撮影したりすることができる。",
+    "《饿殍：明末千里行》是由零创游戏开发的文字冒险游戏": "『餓殍：明末千里行』は零創遊戯が開発したテキストアドベンチャーゲーム。",
+    "游戏剧情：明崇祯五年（1632年），盗匪“良”受雇将四名女孩从华州运往洛阳，起初以为她们会被富户收养。途中女孩“穗”揭露真相：买家是修行千年的“豚妖”，以女童为食，穗的姐姐即因此丧命，她混入队伍意在刺杀豚妖复仇。良沿途搜集情报、判断穗话语的真伪，在饥荒与“人相食”的乱世底色中做出抉择": "物語：明の崇禎五年（1632年）、盗賊「良」は四人の少女を華州から洛陽へ運ぶよう雇われる。最初は裕福な家に養われるのだと思っていた。道中、少女「穂」が真実を明かす。買い手は千年修業した「豚妖」で、女児を食べる。穂の姉もそのために命を落とし、穂は隊に混ざって豚妖を暗殺し仇を取ろうとしていた。良は道中で情報を集め、穂の言葉の真偽を見極め、飢饉と「人食い」の乱世の中で決断を迫られる。",
+    "该游戏会涉及“复仇、刺杀、饥荒、拐卖、人食人”等黑暗元素，但期望给玩家一种正向的情绪和力量。": "本作は「復讐、暗殺、飢饉、人身売買、人食い」といった暗い要素を含むが、プレイヤーには前向きな感情と力を与えたいと願っている。",
+    "该作重心放在了有些悬殊年龄差的boy meet girl，但这一段相知相遇的过程，却是时刻伴随着饥渴、生命的威胁和彼此的欺骗与不信任，而这正是末世之下，复杂人心最吸引人的一面。游戏分为表线和伏线，在良和舌头押送小羊们的表线之下，还有着满穗过往的故事，这是一段深邃的，让人不忍卒读的惨剧。": "本作の重心は年齢差の大きいボーイ・ミーツ・ガールに置かれているが、その出会いの過程は常に飢えと渇き、生命の脅威、互いの欺瞞と不信を伴う。それこそが末世における複雑な人心の最も魅力的な一面だ。ゲームは表の物語と伏線に分かれ、良と舌頭が子羊たちを護送する表の物語の下には、満穂の過去がある。深く、目を背けたくなるような惨劇だ。",
+    "《魔女的夜宴》（日语：サノバウィッチ，英文：SABBAT OF THE WITCH）是柚子社制作的一款R18美少女游戏": "『サノバウィッチ』（英語：SABBAT OF THE WITCH）は柚子社制作のR18美少女ゲーム。",
+    "该作讲述了能读取他人感情的保科柊史因邂逅于图书室发情的绫地宁宁而加入超自研，柊史意外的吸收了魔女宁宁收集的“心之碎片”，因此一起努力收集心之碎片。接尔与因幡巡、户隐憧子、椎叶紬、假屋和奏邂逅，并且在此过程中与女主们相恋的故事。": "他人の感情を読める保科柊史が、図書室で発情している綾地寧々と出会い、超自研に加入。柊史は魔女の寧々が集めていた「心の欠片」を偶然吸収してしまい、一緒に心の欠片を集めることになる。やがて因幡巡、戸隠憧子、椎葉紬、仮屋和奏と出会い、ヒロインたちと恋に落ちていく物語。",
+    "故事发生在地狱酒吧“万魔殿”。玩家将邂逅一位名为“梵·醺儿”的酒魔，她是一位深爱着玩家、爱到甚至想杀死玩家的病娇恶魔。她试图通过一场疯狂的烈酒对决，将玩家的灵魂永远留在地狱。": "舞台は地獄の酒場「万魔殿」。プレイヤーは「ファム・スール」という酒の魔物と出会う。プレイヤーを深く愛するあまり殺したくもなるヤンデレの悪魔だ。彼女は狂った酒の決闘で、あなたの魂を永遠に地獄に留めようとする。",
+    "Bad End - 永劫沉沦 / PERDITION": "Bad End - 永劫沈淪 / PERDITION",
+    "Bad End - 甜心已死 / DARLING DIED": "Bad End - ダーリンは死んだ / DARLING DIED",
+    "Bad End - 自我亵渎 / SELF POLLUSION": "Bad End - 自己冒涜 / SELF POLLUSION",
+    "True End? - 重见繁星 / RIVEDER LE STELLE": "True End? - 再び星を見る / RIVEDER LE STELLE",
+    "Bad End - 心生地狱 / BEHOLD, HELL IS WITHIN YOU": "Bad End - 心に地獄を宿す / BEHOLD, HELL IS WITHIN YOU",
+    "Bad End - 为你沉醉 / LUSSURIA": "Bad End - あなたに酔いしれる / LUSSURIA",
+    "Bad End - 极寒冰狱 / COCYTUS": "Bad End - 極寒の氷獄 / COCYTUS",
+    "Bad End - 潘多拉魔盒 / PANDORA'S BOX": "Bad End - パンドラの箱 / PANDORA'S BOX",
+    "True End - 女神重临 / GODDESS REGAINED": "True End - 女神再臨 / GODDESS REGAINED",
+    "失乐园 / PARADISE LOST": "失楽園 / PARADISE LOST",
+    "为地狱干杯 / A TOAST TO HELL": "地獄に乾杯 / A TOAST TO HELL",
+    "达成方式：在没有剩余生命时输给醺儿（醉酒度超过上限）": "解放条件：残機がない状態でファム・スールに敗北する（酔いが上限を超えている）",
+    "达成方式：醉酒度超过上限10以上且有剩余生命的情况下从厕所返回时概率触发，疑似存在保底机制，不会花完三条命都没达成": "解放条件：酔いが上限を10以上超え、かつ残機がある状態でトイレから戻ると確率で発動。救済措置らしきものがあり、残機を3つ使い切っても未達成ということはない",
+    "达成方式：使用卡牌“冷静”将醉酒度上限降为0": "解放条件：カード「冷静」を使って酔いの上限を0にする",
+    "达成方式：在等级1,2第3轮胜利后与镜子对话获得白银/黄金之钥，随后醺儿会将钥匙吞下，进入等级3，使她吐出钥匙后对话，选择“想开门”": "解放条件：レベル1・2の第3ラウンド勝利後に鏡と会話し、白銀の鍵／黄金の鍵を入手。その後ファム・スールが鍵を飲み込むのでレベル3へ進み、鍵を吐き出させてから会話し、「扉を開けたい」を選ぶ",
+    "达成方式：醺儿吐出钥匙后对话，选择“想封闭地狱”。若持有“女神碎片”，则之后的动画中选择“畏惧现实的痛苦”": "解放条件：ファム・スールが鍵を吐き出した後に会話し、「地獄を封じたい」を選ぶ。「女神の欠片」を持っている場合、その後のアニメで「現実の苦痛を恐れる」を選ぶ",
+    "达成方式：进入醺儿的房间3次（进房方法：使醺儿的醉酒度超过上限10以上）": "解放条件：ファム・スールの部屋に3回入る（入室方法：ファム・スールの酔いを上限より10以上超えさせる）",
+    "达成方式：与厕所镜子中的“受诅咒之魂”对话三次（每次进入厕所仅可对话一次），其他条件与结局“重见繁星/RIVEDER LE STELLE”相同": "解放条件：トイレの鏡にいる「呪われた魂」と3回会話する（トイレに入るたびに会話できるのは1回のみ）。その他の条件はエンディング「再び星を見る／RIVEDER LE STELLE」と同じ",
+    "达成方式：在醺儿的房间中找到第一幅画：酒魔，随后在厕所找到第二幅画：腐败，随后在大厅盔甲旁找到第三幅画：丰饶女神": "解放条件：ファム・スールの部屋で最初の絵「酒の悪魔」を見つけ、次にトイレで二番目の絵「腐敗」を見つけ、最後にホールの鎧のそばで三番目の絵「豊穣の女神」を見つける",
+    "达成方式：使用卡牌“呕吐之吻”击败醺儿后获得“女神碎片”，随后在等级4第3轮胜利后选择“封闭地狱”": "解放条件：カード「嘔吐のキス」でファム・スールを倒して「女神の欠片」を入手し、その後レベル4の第3ラウンドに勝利して「地獄を封じる」を選ぶ",
+    "达成方式：在等级4第3轮胜利后选择“继续干杯”（进入等级4的方法：同时持有“女神碎片”“白银之钥”“黄金之钥”，并与醺儿对话选择“想封闭地狱”，且在之后的动画中选择“吞下现实的痛苦”）": "解放条件：レベル4の第3ラウンド勝利後に「そのまま乾杯を続ける」を選ぶ（レベル4への入り方：「女神の欠片」「白銀の鍵」「黄金の鍵」を同時に所持し、ファム・スールと会話して「地獄を封じたい」を選び、その後のアニメで「現実の苦痛を飲み込む」を選ぶ）",
+    "达成方式：解锁地狱的99场对决（需要达成结局“失乐园/PARADISE LOST”）后在第99轮胜利": "解放条件：地獄の99の決闘を解放し（エンディング「失楽園／PARADISE LOST」を達成する必要がある）、第99ラウンドに勝利する",
+    "碎碎念：依旧RNG": "ひとりごと：相変わらずRNG",
+    "碎碎念：“最难”的结局之一": "ひとりごと：「最も難しい」エンディングのひとつ",
+    "碎碎念：疑似“最难”的结局之一": "ひとりごと：「最も難しい」かもしれないエンディングのひとつ",
+    "碎碎念：真结局，但并非好结局": "ひとりごと：トゥルーエンドだが、ハッピーエンドではない",
+    "碎碎念：结婚！": "ひとりごと：結婚！",
+    "其他结局": "その他のエンディング",
+    "Happy End": "ハッピーエンド",
+    "杂项成就": "その他の実績",
+    "酒相关成就": "お酒関連の実績",
+    "钥匙相关成就": "鍵関連の実績",
+    "结局相关成就": "エンディング関連の実績",
+    "解锁方式均为喝下对应酒": "いずれも対応するお酒を飲むと解除。",
+    "达成对应结局即可获得": "対応するエンディングを迎えると獲得。",
+    "亲爱的，你的第一次被我夺走了哦": "ダーリン、あなたの初めては私がいただいたわよ",
+    "呕……呕……": "おえ……おえ……",
+    "你想怎么玩我都陪你哦": "どう遊びたい？ あなたの好きなように付き合ってあげる",
+    "诶~？之前有这个吗？": "え〜？ 前からこんなのあった？",
+    "虽然很遗憾，但地狱里也是有币能使鬼推磨呢~": "残念だけど、地獄でもお金で鬼を動かせるのよ〜",
+    "……这个……是不是真的不太妙啊……？": "……これ……ちょっとまずくない……？",
+    "我在此起誓，会永远和亲爱的一起干杯哦。": "ここに誓うわ。これからもずっとダーリンと乾杯するって",
+    "做了个好梦吗？": "いい夢を見た？",
+    "来吧，从这里开始才是真正的地狱哦？": "さあ、ここからが本当の地獄よ？",
+    "难受吗？痛苦吗？死掉就能解脱了呀。": "苦しい？ 辛い？ 死ねば楽になれるわ",
+    "等……等一下……接吻……？！": "ちょ……ちょっと待って……キス……？！",
+    "把一切全部吐出来": "全部吐き出しなさい",
+    "天堂也好，地狱也罢，全凭亲爱的心意哦。": "天国も地獄も、ダーリンの好きなように決めていいのよ",
+    "把一切全都吐出来，痛快一下吧？": "全部吐き出して、すっきりしましょう？",
+    "亲爱的，把你的烦躁全部发泄在我身上就好哦。": "ダーリン、そのいらだちを全部私にぶつけていいのよ",
+    "全~部交给我就好~": "ぜ〜んぶ、私に任せて〜",
+    "开始想做点更刺激的事了吧？": "もっと刺激的なことがしたくなってきたでしょう？",
+    "一般做法已经没法满足你的身体了呢。": "もう普通のことでは、あなたの体を満たせないのね",
+    "爱会宽恕一切罪孽哦。": "愛はすべての罪を赦すのよ",
+    "嘻嘻……因为我想快点让你升天嘛……": "ふふっ……早くあなたを天に昇らせたかったから……",
+    "什么都没写……！亲爱的，这个没中哦！": "何も書いてない……！ダーリン、これはハズレよ！",
+    "你可要好好负起把我灌醉的责任哦。": "私を酔わせた責任、ちゃんと取ってよね",
+    "罪恶之钥。开启和关闭地狱之物。": "罪の鍵。地獄を開くもの、そして閉じるもの。",
+    "赦免之钥。开启和关闭地狱之物。": "赦免の鍵。地獄を開くもの、そして閉じるもの。",
+    "母性存在之钥。封印恶魔、解放女神之物。": "母性の存在の鍵。悪魔を封じ、女神を解き放つもの。",
+    "这样就能永远在一起了吧？": "これでずっと一緒にいられるよね？",
+    "……是、是我让你喝太多了……吗？": "……わ、私が飲ませすぎたの……？",
+    "自己一个人先升天，未免有点太逊了吧？": "ひとりだけ先に天に昇るなんて、ちょっとカッコ悪いんじゃない？",
+    "地狱，可一直在等着你呢。": "地獄はずっと、あなたを待っていたのよ。",
+    "是你需要地狱哦。": "地獄が必要なのは、あなたの方なのよ。",
+    "你对我太沉醉了吧？": "私に酔いすぎじゃない？",
+    "我会用我的爱，好~好帮你消毒的~": "私の愛で、し〜っかり消毒してあげる〜",
+    "死掉，然后把这一切都忘掉吧。": "死んで、このすべてを忘れてしまいなさい。",
+    "拜拜。": "バイバイ。",
+    "要一~直，一直~~在一起哦。": "ず〜っと、ず〜っと一緒にいようね。",
+    "开场动画解锁": "オープニングを見ると解除",
+    "首次战胜醺儿解锁": "初めてファム・スールに勝利すると解除",
+    "首次使用手牌解锁": "初めて手札を使用すると解除",
+    "与场地中随机刷新的兔子玩偶交互解锁": "会場にランダムに現れるうさぎのぬいぐるみと交流すると解除",
+    "持有金币数降为0时解锁": "所持コイン数が0になると解除",
+    "使醺儿喝下一杯度数为上限（99）的酒解锁": "ファム・スールに度数が上限（99）のお酒を飲ませると解除",
+    "首次进入“地狱的99场对决”解锁": "初めて「地獄の99の決闘」に挑むと解除",
+    "使醺儿“超醉”（醉酒度超过上限10以上）后，进入吧台内侧房间解锁": "ファム・スールを「超酔い」（酔いが上限より10以上オーバー）にした後、カウンター奥の部屋に入ると解除",
+    "持有三把钥匙，选择“想封闭地狱”，进入等级4解锁": "三本の鍵を所持した状態で「地獄を封じたい」を選び、レベル4に入ると解除",
+    "触发“梵诡·宿醉”解锁": "「ファムの策・二日酔い」を発動すると解除",
+    "使用卡牌“呕吐之吻”解锁": "カード「嘔吐のキス」を使用すると解除",
+    "有剩余生命的情况下首次进入厕所解锁": "残機がある状態で初めてトイレに入ると解除",
+    "与“傲慢之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“天堂地狱”": "「傲慢の魂」と交流するとこのお酒が解放される。ルーレット中に飲むとカード「天国と地獄」を獲得",
+    "与“嫉妒之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“重置一饮”": "「嫉妬の魂」と交流するとこのお酒が解放される。ルーレット中に飲むとカード「飲み直し」を獲得",
+    "与“暴怒之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“碎杯破局”": "「憤怒の魂」と交流するとこのお酒が解放される。ルーレット中に飲むとカード「グラス砕き」を獲得",
+    "与“怠惰之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“错乱之钟”": "「怠惰の魂」と交流するとこのお酒が解放される。ルーレット中に飲むとカード「狂いの時計」を獲得",
+    "与“贪婪之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“恶魔的祝福”": "「強欲の魂」と交流するとこのお酒が解放される。ルーレット中に飲むとカード「悪魔の祝福」を獲得",
+    "与“暴食之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“兴奋剂”": "「暴食の魂」と交流するとこのお酒が解放される。ルーレット中に飲むとカード「興奮剤」を獲得",
+    "与“色欲之魂”交互后解锁该酒，轮盘赌过程中喝下可获得卡牌“呕吐之吻”": "「色欲の魂」と交流するとこのお酒が解放される。ルーレット中に飲むとカード「嘔吐のキス」を獲得",
+    "使用卡牌“天堂地狱”、触发“梵诡·地狱生命之水”“梵诡·殊死一搏”“梵诡·末日决战”等情况下可以见到该酒": "カード「天国と地獄」を使用した時や、「ファムの策・地獄の生命の水」「ファムの策・乾坤一擲」「ファムの策・終末決戦」などを発動した時に出会えるお酒",
+    "使用卡牌“天堂地狱”、触发“梵诡·酒后水”“梵诡·末日决战”等情况下可以见到该“酒”": "カード「天国と地獄」を使用した時や、「ファムの策・迎え水」「ファムの策・終末決戦」などを発動した時に出会える「お酒」",
+    "触发“梵诡·阿斯塔龙舌兰”可以见到该酒": "「ファムの策・アスタキーラ」を発動すると出会えるお酒",
+    "获得“白银之钥”解锁（第一次与酒吧内的镜子互动）": "「白銀の鍵」を入手すると解除（バー内の鏡と初めて交流）",
+    "获得“黄金之钥”解锁（第二次与酒吧内的镜子互动）": "「黄金の鍵」を入手すると解除（バー内の鏡と2度目に交流）",
+    "获得“女神碎片”解锁（使用卡牌“呕吐之吻”击败醺儿）": "「女神の欠片」を入手すると解除（カード「嘔吐のキス」でファム・スールを倒す）",
+    "达成结局“极寒冰狱/COCYTUS”解锁": "エンディング「極寒の氷獄／COCYTUS」を迎えると解除",
+    "额外知识：“阿斯塔”对应所罗门七十二柱魔神之一“阿斯塔禄/阿斯塔罗斯（Astaroth）”，是梵·醺儿的恶魔真名，也是其原型": "追加知識：「アスタ」はソロモン七十二柱の悪魔のひとり「アスタロト（Astaroth）」に対応し、ファム・スールの悪魔としての真名であり、その原型でもある",
+    "初次干杯": "初めての乾杯",
+    "呕吐": "嘔吐",
+    "酒诡": "酒の欺瞞",
+    "兔子": "うさぎ",
+    "穷光蛋": "文無し",
+    "99": "99",
+    "订婚之杯": "婚約の杯",
+    "共度一夜": "一夜を共に",
+    "谵妄": "譫妄",
+    "烂醉": "泥酔",
+    "呕吐之吻": "嘔吐のキス",
+    "极寒冰狱": "極寒の氷獄",
+    "路西法苦艾酒": "ルシファー・アブサン",
+    "利维坦阿夸维特": "レヴィアタン・アクアヴィート",
+    "撒旦伏特加": "サタン・ウォッカ",
+    "贝尔芬格蜂蜜酒": "ベルフェゴール・ミード",
+    "玛门君度": "マモン・コアントロー",
+    "别西卜波本": "ベルゼブブ・バーボン",
+    "阿斯莫德杏仁酒": "アスモデウス・アマレット",
+    "地狱生命之水": "地獄の生命の水",
+    "水": "水",
+    "阿斯塔龙舌兰": "アスタ・テキーラ",
+    "白银之钥": "白銀の鍵",
+    "黄金之钥": "黄金の鍵",
+    "女神碎片": "女神の欠片",
+    "永劫沉沦": "永劫沈淪",
+    "甜心已死": "ダーリンは死んだ",
+    "自我亵渎": "自己冒涜",
+    "重见繁星": "再び星を見る",
+    "心生地狱": "心に地獄を宿す",
+    "为你沉醉": "あなたに酔いしれる",
+    "进来了~": "入っちゃった〜",
+    "潘多拉魔盒": "パンドラの箱",
+    "女神重临": "女神再臨",
+    "失乐园": "失楽園",
+    "游戏剧情发生在地狱酒吧“万魔殿”，玩家扮演彷徨的灵魂，与恶魔“梵·醺儿”进行一场以烈酒为赌注的俄罗斯轮盘赌形式的豪饮生存战。": "物語の舞台は地獄の酒場「万魔殿」。プレイヤーはさまよう魂となり、悪魔「ファム・スール」と、強い酒を賭けたロシアンルーレット式の飲み比べサバイバルを繰り広げる。",
+    "玩家需从酒精浓度各异的酒杯中选择并饮用，目标是将对手灌醉以取得胜利；也可以探索以 3D 打造的地狱酒吧场景，揭开隐藏的秘密。": "度数が異なるグラスを選んで飲み、相手を酔い潰せば勝利。3Dで描かれた地獄の酒場を探索し、隠された秘密を解き明かすこともできる。",
+    "《酒鬼女神的酒诡（ピューキー ゴッデス ショット トリック）》": "『ピューキー ゴッデス ショット トリック』",
+    "Pukey Goddess Shot Trick": "ピューキー ゴッデス ショット トリック",
+    "酒鬼女神的酒诡": "ピューキー ゴッデス ショット トリック",
+    "Alice in Cradle": "Alice in Cradle",
+    "Minecraft": "マインクラフト",
+    "Garry's mod": "Garry's Mod",
+    "饿殍：明末千里行": "餓殍：明末千里行",
+    "魔女的夜宴": "サノバウィッチ",
+    "小地球？": "小さな地球？",
+    "标准的第二社会，自然也有各种神人。俗话说得好：“圈子越大，神人越多；圈子越小，神人越神”": "第二の社会なのだから、いろんな変人がいるのも当然だ。『輪が大きいほど変人は増え、輪が小さいほど変人は神になる』",
+    "Drunken Goddess Reflux": "ピューキー ゴッデス ショット トリック",
+    "《酒鬼女神的酒诡》（英文名：Drunken Goddess Reflux，日文名：ピューキー ゴッデス ショット トリック）是由Alliance Arts与WHO YOU联合开发、于2026年12月8日在Steam平台发售的俄罗斯轮盘式豪饮生存游戏，为日本独立游戏。": "『ピューキー ゴッデス ショット トリック』（英語名：Drunken Goddess Reflux、中国語名：酒鬼女神的酒诡）はAlliance ArtsとWHO YOUが共同開発し、2026年12月8日にSteamで発売された日本のインディーゲーム。ロシアンルーレット式の飲み比べサバイバルゲームだ。",
+    "机翻": "機械翻訳",
+    "Vocaloid (only a few)": "ボカロ（少しだけ）",
+    "Chess / Chinese Chess": "チェス / 中国将棋",
+    "VRChat: Avatar Customize": "VRChat: アバター改変",
+    "VRChat: Game world - SlashCo VR": "VRChat: ゲームワールド - SlashCo VR",
+    "VRChat: Game world - Ecliptica": "VRChat: ゲームワールド - Ecliptica",
+    "Garry's mod: Gamemode - Slashco": "Garry's Mod: ゲームモード - Slashco"
+  }
+};
+  const I18N_HEAD = {
+    zh: {
+      title: '真白 冬雪 · 雪落空山',
+      description: '真白 冬雪 / Mashiro Fuyuyuki。ISFP & INFP。「众生熙攘，独我伶俜」。VRChat worlds, interests, BOOTH shop, quote references, and game archive.'
+    },
+    ja: {
+      title: '真白 冬雪 · 雪降る空山',
+      description: '真白 冬雪 / Mashiro Fuyuyuki。ISFP & INFP。「众生熙攘，独我伶俜」。VRChatワールド、BOOTHショップ、引用、ゲームアーカイブ。'
+    },
+    en: {
+      title: 'Mashiro Fuyuyuki · Snow on the Empty Mountain',
+      description: 'Mashiro Fuyuyuki / 真白 冬雪. ISFP & INFP. “众生熙攘，独我伶俜”. VRChat worlds, BOOTH shop, quotes, and the Drunken Goddess Reflux archive.'
+    }
+  };
+  const I18N_ATTR = {
+    ja: { '开场动画': 'オープニング', '跳过开场动画': 'オープニングをスキップ', '回到顶部': 'トップへ戻る', '主导航': 'メインナビゲーション', '查看当前状态': '現在のステータスを見る', '身份档案': 'プロフィール', '七种状态': '七つの状態' },
+    en: { '开场动画': 'Opening animation', '跳过开场动画': 'Skip opening animation', '回到顶部': 'Back to top', '主导航': 'Main navigation', '查看当前状态': 'View current status', '身份档案': 'Identity profile', '七种状态': 'Seven states' }
+  };
+  const i18nAttrs = [];
+  document.querySelectorAll('.intro[role="dialog"], #introSkip, .brand, .nav, .status-chip, .file-card, .states-grid').forEach((el) => {
+    ['aria-label', 'alt'].forEach((attr) => {
+      const raw = el.getAttribute(attr);
+      if (raw && (Object.prototype.hasOwnProperty.call(I18N_ATTR.en, raw) || Object.prototype.hasOwnProperty.call(I18N_ATTR.ja, raw))) {
+        i18nAttrs.push({ el, attr, raw });
+      }
+    });
+  });
+  const I18N_SKIP = '.about-copy,.about-line,.about-translations,.hero-quote,.hero-sub,.source-quote,.lyrics-body:not(.endings-body):not(.achievements-body),.text-entry,.interest-quote:not(.interest-comment)';
+  const normalizeI18n = (value) => value.replace(/\s+/g, ' ').trim();
+  const hasI18n = (lang, key) => Object.prototype.hasOwnProperty.call(I18N[lang], key);
+  const i18nNodes = [];
+  const i18nSeen = new Set();
+  const i18nWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const el = node.parentElement;
+      if (!el || el.closest('script,style,noscript')) return NodeFilter.FILTER_REJECT;
+      if (el.closest('.source-note')) {
+        // source-note 中的字数提示属于界面文案，即使在折叠正文内也允许翻译
+      } else if (el.closest(I18N_SKIP)) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      const raw = node.nodeValue;
+      const key = normalizeI18n(raw);
+      if (!key || !(hasI18n('en', key) || hasI18n('ja', key))) return NodeFilter.FILTER_REJECT;
+      if (!i18nSeen.has(node)) {
+        i18nSeen.add(node);
+        i18nNodes.push({ node, raw, key, lead: raw.match(/^\s*/)[0], trail: raw.match(/\s*$/)[0] });
+      }
+      return NodeFilter.FILTER_REJECT;
+    }
+  });
+  while (i18nWalker.nextNode()) { /* 已在 acceptNode 中收集 */ }
+  let currentLang = 'zh';
+  const applyLanguage = (lang, persist) => {
+    if (lang !== 'zh' && !I18N[lang]) lang = 'zh';
+    currentLang = lang;
+    i18nNodes.forEach((item) => {
+      const translated = lang === 'zh' ? null : I18N[lang][item.key];
+      item.node.nodeValue = translated != null ? item.lead + translated + item.trail : item.raw;
+    });
+    i18nAttrs.forEach((item) => {
+      const translated = lang === 'zh' ? null : I18N_ATTR[lang][item.raw];
+      item.el.setAttribute(item.attr, translated != null ? translated : item.raw);
+    });
+    const head = I18N_HEAD[lang] || I18N_HEAD.zh;
+    document.title = head.title;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute('content', head.description);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', head.title);
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.querySelectorAll('.lang-switch [data-lang]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+    });
+    const langSwitch = document.querySelector('.lang-switch');
+    if (langSwitch) langSwitch.setAttribute('aria-label', { zh: '语言', ja: '言語', en: 'Language' }[lang]);
+    if (persist) {
+      try { localStorage.setItem('snowfall-lang', lang); } catch (error) { /* 文件协议下可能不可用 */ }
+    }
+  };
+  const langSwitch = document.querySelector('.lang-switch');
+  if (langSwitch) {
+    langSwitch.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-lang]');
+      if (btn) applyLanguage(btn.dataset.lang, true);
+    });
+  }
+  let savedLang = 'zh';
+  try {
+    const stored = localStorage.getItem('snowfall-lang');
+    if (stored === 'zh' || stored === 'ja' || stored === 'en') savedLang = stored;
+  } catch (error) { /* 文件协议下可能不可用 */ }
+  applyLanguage(savedLang, false);
 
   /* ---------- 0. Intro：雪幕开场 ---------- */
   const intro = document.getElementById('intro');
